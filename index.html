@@ -2388,6 +2388,12 @@
 
             <div class="form-grid-3">
               <div class="form-group">
+                <label class="form-label" for="ophKodeWaktuLabel">Kode &amp; Waktu Shift (Otomatis)</label>
+                <input type="hidden" id="ophKodeWaktu" value="1">
+                <input id="ophKodeWaktuLabel" class="form-control" type="text" readonly
+                  placeholder="Otomatis sesuai jam WIB...">
+                <div class="form-hint">Terisi otomatis mengikuti jam WIB shift aktif.</div>
+              </div>
               <div class="form-group">
                 <label class="form-label" for="ophSlotJam">Slot Jam <span class="req">*</span></label>
                 <select id="ophSlotJam" class="form-control tabular" required></select>
@@ -4726,10 +4732,12 @@
         byId('ophTanggal').addEventListener('change', function () {
           if (byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
         });
-        byId('ophKodeWaktu').addEventListener('change', function () {
-          populateSlotJamSelect(this.value);
-          if (byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
-        });
+        if (byId('ophKodeWaktu')) {
+          byId('ophKodeWaktu').addEventListener('change', function () {
+            populateSlotJamSelect(this.value);
+            if (byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
+          });
+        }
         byId('ophAktualKg').addEventListener('input', updatePreviewMeter);
         byId('ophDowntimeMenit').addEventListener('input', updatePreviewMeter);
 
