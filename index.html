@@ -2202,12 +2202,32 @@
       border-color: rgba(56, 189, 248, 0.38);
     }
 
+    body.tv-mode.tv-dark .svg-break-bg {
+      fill: #0C4A6E;
+    }
+
+    body.tv-mode.tv-dark .svg-break-stripe {
+      stroke: #38BDF8;
+      opacity: 0.35;
+    }
+
     body.tv-mode.tv-dark .svg-break-box {
-      fill: rgba(14, 165, 233, 0.18);
-      stroke: rgba(56, 189, 248, 0.55);
+      stroke: #38BDF8;
     }
 
     body.tv-mode.tv-dark .svg-break-txt {
+      fill: #E0F2FE;
+    }
+
+    body.tv-mode.tv-dark .svg-break-pill {
+      fill: #38BDF8;
+    }
+
+    body.tv-mode.tv-dark .svg-break-pill-txt {
+      fill: #0B1120;
+    }
+
+    body.tv-mode.tv-dark .svg-axis-break {
       fill: #38BDF8;
     }
 
@@ -4269,6 +4289,10 @@
         var yTarget = yBase - ((targetRefKg / maxVal) * chartH);
 
         var svg = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:' + Math.min(svgW, 560) + 'px; height:auto; display:block;">';
+        svg += '<defs><pattern id="breakHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+          + '<rect class="svg-break-bg" width="8" height="8" fill="#BAE6FD"></rect>'
+          + '<line class="svg-break-stripe" x1="0" y1="0" x2="0" y2="8" stroke="#0284C7" stroke-width="2.6" opacity="0.28"></line>'
+          + '</pattern></defs>';
 
         // 1. Zona Tercapai (>= Target 8.000 Kg) dengan tint hijau lembut
         svg += '<rect class="svg-zone" x="' + padL + '" y="' + padT + '" width="' + (chartRight - padL) + '" height="' + Math.max(0, yTarget - padT) + '" fill="#ECFDF5" opacity="0.7"></rect>';
@@ -4296,14 +4320,27 @@
 
           var isBreakSlot = Boolean(item.isIstirahat || item.status === 'Istirahat');
           if (isBreakSlot) {
-            var breakH = Math.max(48, Math.round(hTargetRef * 0.55));
+            var breakW = barW + 6;
+            var breakX = cx - breakW / 2;
+            var breakH = Math.max(84, hTargetRef);
             var breakY = yBase - breakH;
+            var breakMidY = breakY + (breakH / 2) + 8;
+            var bPillW = 58;
+            var bPillH = 17;
+            var bPillX = cx - (bPillW / 2);
+            var bPillY = Math.max(6, breakY - 22);
             var breakTip = item.slotJam + ' | Status: Jam Istirahat | ' + (item.keterangan || 'Break Produksi');
             svg += '<g>';
             svg += '<title>' + escapeHtml(breakTip) + '</title>';
-            svg += '<rect class="svg-break-box" x="' + bx + '" y="' + breakY + '" width="' + barW + '" height="' + breakH + '" rx="6" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3"></rect>';
-            svg += '<text class="svg-break-txt" x="' + cx + '" y="' + (breakY + breakH / 2 + 3) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369A1">BREAK</text>';
-            svg += '<text class="svg-break-txt" x="' + cx + '" y="' + (breakY - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">Istirahat</text>';
+            svg += '<rect class="svg-break-box" x="' + breakX + '" y="' + breakY + '" width="' + breakW + '" height="' + breakH + '" rx="6" fill="url(#breakHatch)" stroke="#0284C7" stroke-width="2"></rect>';
+            // Ikon jeda (pause) di bagian atas batang istirahat
+            svg += '<rect class="svg-break-txt" x="' + (cx - 5) + '" y="' + (breakY + 8) + '" width="3.2" height="10" rx="1" fill="#0369A1"></rect>';
+            svg += '<rect class="svg-break-txt" x="' + (cx + 1.8) + '" y="' + (breakY + 8) + '" width="3.2" height="10" rx="1" fill="#0369A1"></rect>';
+            // Teks vertikal tegas ISTIRAHAT di tengah batang (anti-tumpuk)
+            svg += '<text class="svg-break-txt" x="' + cx + '" y="' + breakMidY + '" transform="rotate(-90 ' + cx + ' ' + breakMidY + ')" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.4" fill="#0369A1">ISTIRAHAT</text>';
+            // Pill label solid di atas batang
+            svg += '<rect class="svg-break-pill" x="' + bPillX + '" y="' + bPillY + '" width="' + bPillW + '" height="' + bPillH + '" rx="8.5" fill="#0284C7"></rect>';
+            svg += '<text class="svg-break-pill-txt" x="' + cx + '" y="' + (bPillY + 11.5) + '" text-anchor="middle" font-size="8.5" font-weight="800" letter-spacing="0.4" fill="#FFFFFF">ISTIRAHAT</text>';
             svg += '</g>';
           } else {
             // Kerangka target 8.000 Kg di belakang setiap batang agar selisih langsung terlihat
@@ -4351,7 +4388,11 @@
             }
           }
 
-          svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase + 19) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569">' + escapeHtml(item.labelSingkat) + '</text>';
+          if (isBreakSlot) {
+            svg += '<text class="svg-axis-break" x="' + cx + '" y="' + (yBase + 19) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284C7">' + escapeHtml(item.labelSingkat) + '</text>';
+          } else {
+            svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase + 19) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569">' + escapeHtml(item.labelSingkat) + '</text>';
+          }
         }
 
         // 4. Garis Target OPH Penuh (Melintang Kiri ke Kanan) + Badge Label Tegas di Margin Kanan (Anti-Tumpuk)
