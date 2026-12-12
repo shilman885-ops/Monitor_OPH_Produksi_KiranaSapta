@@ -98,28 +98,18 @@
       cursor: not-allowed;
     }
 
-    /* ================= LOGIN SCREEN & SPLASH INTRO ANIMATION ================= */
-    @keyframes logoSplashIn {
-      0% {
-        opacity: 0;
-        transform: translateY(120px) scale(0.72);
-      }
-      55% {
-        opacity: 1;
-        transform: translateY(112px) scale(1.42);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(112px) scale(1.36);
-      }
-    }
+    /* ================= LOGIN SCREEN & SPLASH INTRO ANIMATION (v3.4.1 GPU 60-120fps) ================= */
+    @keyframes logoAuraBreath {
 
-    @keyframes logoAuraPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(17, 105, 55, 0.28), 0 12px 32px rgba(17, 105, 55, 0.18);
+      0%,
+      100% {
+        opacity: 0.42;
+        transform: translate3d(0, 0, 0) scale(0.92);
       }
+
       50% {
-        box-shadow: 0 0 0 18px rgba(17, 105, 55, 0), 0 14px 36px rgba(17, 105, 55, 0.24);
+        opacity: 0.88;
+        transform: translate3d(0, 0, 0) scale(1.22);
       }
     }
 
@@ -134,20 +124,36 @@
     }
 
     .login-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 400px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: none;
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
+      box-shadow: none;
       padding: 32px 28px;
-      transition: background-color 0.65s ease, border-color 0.65s ease, box-shadow 0.65s ease;
     }
 
-    .login-wrap.login-intro-splash .login-card {
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
+    .login-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+      will-change: opacity, transform;
+    }
+
+    .login-wrap.login-stage-init .login-card::before,
+    .login-wrap.login-stage-center .login-card::before {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
     }
 
     .brand-mark {
@@ -173,37 +179,90 @@
     }
 
     .login-brand-logo {
+      position: relative;
       width: 66px;
       height: 66px;
       border-radius: 18px;
       border: 1.5px solid var(--border);
       box-shadow: 0 8px 22px rgba(17, 105, 55, 0.14);
-      transform: translateY(0) scale(1);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.8s ease;
-      will-change: transform;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.88s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
     }
 
-    .login-wrap.login-intro-splash .login-brand-logo {
-      transform: translateY(112px) scale(1.36);
-      animation: logoSplashIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoAuraPulse 1.4s ease-in-out 0.35s infinite;
+    .login-brand-logo::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      z-index: -1;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(21, 128, 61, 0.26) 0%, rgba(21, 128, 61, 0) 70%);
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.84);
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      will-change: transform, opacity;
+    }
+
+    .login-wrap.login-stage-init .login-brand-logo {
+      opacity: 0;
+      transform: translate3d(0, 118px, 0) scale(0.76);
+      transition: none;
+    }
+
+    .login-wrap.login-stage-center .login-brand-logo {
+      opacity: 1;
+      transform: translate3d(0, 112px, 0) scale(1.34);
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s ease;
+    }
+
+    .login-wrap.login-stage-center .login-brand-logo::after {
+      opacity: 1;
+      animation: logoAuraBreath 1.5s ease-in-out infinite;
     }
 
     .login-reveal-head {
       opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.55s ease 0.16s, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.14s, transform 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+      will-change: transform, opacity;
     }
 
-    .login-reveal-form {
+    .login-reveal-form .form-group:nth-of-type(1) {
       opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease 0.28s, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.22s, transform 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+      will-change: transform, opacity;
     }
 
-    .login-wrap.login-intro-splash .login-reveal-head,
-    .login-wrap.login-intro-splash .login-reveal-form {
+    .login-reveal-form .form-group:nth-of-type(2) {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.30s, transform 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.30s;
+      will-change: transform, opacity;
+    }
+
+    .login-reveal-form #btnLoginSubmit {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.38s, transform 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.38s, background-color 0.2s ease, border-color 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .login-wrap.login-stage-init .login-reveal-head,
+    .login-wrap.login-stage-center .login-reveal-head,
+    .login-wrap.login-stage-init .login-reveal-form .form-group,
+    .login-wrap.login-stage-center .login-reveal-form .form-group,
+    .login-wrap.login-stage-init .login-reveal-form #btnLoginSubmit,
+    .login-wrap.login-stage-center .login-reveal-form #btnLoginSubmit {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translate3d(0, 18px, 0);
+      pointer-events: none;
+    }
+
+    .login-wrap.login-stage-init .login-reveal-form,
+    .login-wrap.login-stage-center .login-reveal-form {
       pointer-events: none;
     }
 
@@ -2350,7 +2409,7 @@
 <body>
 
   <!-- ================= LOGIN VIEW ================= -->
-  <div id="loginView" class="login-wrap login-intro-splash">
+  <div id="loginView" class="login-wrap login-stage-init">
     <div class="login-card">
       <div class="login-head">
         <div class="brand-mark login-brand-logo" aria-label="Logo Kirana Sapta"></div>
@@ -2657,8 +2716,10 @@
             <label class="break-toggle-box" for="ophIsIstirahat">
               <input type="checkbox" id="ophIsIstirahat">
               <div>
-                <div style="font-size:13px; font-weight:700; color:#0369A1;">Tandai Slot Ini Sebagai Jam Istirahat (Break)</div>
-                <div style="font-size:11.5px; color:#0C4A6E;">Contoh: jam 12:00–13:00 istirahat. Target otomatis 0 Kg agar tidak menurunkan persentase capaian shift.</div>
+                <div style="font-size:13px; font-weight:700; color:#0369A1;">Tandai Slot Ini Sebagai Jam Istirahat
+                  (Break)</div>
+                <div style="font-size:11.5px; color:#0C4A6E;">Contoh: jam 12:00–13:00 istirahat. Target otomatis 0 Kg
+                  agar tidak menurunkan persentase capaian shift.</div>
               </div>
             </label>
 
@@ -3381,6 +3442,8 @@
 
       var LOGIN_INTRO_PLAYED = false;
       var LOGIN_INTRO_TIMER = null;
+      var LOGIN_INTRO_RAF1 = null;
+      var LOGIN_INTRO_RAF2 = null;
 
       function playLoginSplashIntro() {
         var view = byId('loginView');
@@ -3389,17 +3452,37 @@
           clearTimeout(LOGIN_INTRO_TIMER);
           LOGIN_INTRO_TIMER = null;
         }
+        if (LOGIN_INTRO_RAF1 && window.cancelAnimationFrame) {
+          window.cancelAnimationFrame(LOGIN_INTRO_RAF1);
+          LOGIN_INTRO_RAF1 = null;
+        }
+        if (LOGIN_INTRO_RAF2 && window.cancelAnimationFrame) {
+          window.cancelAnimationFrame(LOGIN_INTRO_RAF2);
+          LOGIN_INTRO_RAF2 = null;
+        }
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion || LOGIN_INTRO_PLAYED) {
-          view.classList.remove('login-intro-splash');
+          view.classList.remove('login-stage-init');
+          view.classList.remove('login-stage-center');
           return;
         }
         LOGIN_INTRO_PLAYED = true;
-        view.classList.add('login-intro-splash');
-        LOGIN_INTRO_TIMER = setTimeout(function () {
-          view.classList.remove('login-intro-splash');
-          LOGIN_INTRO_TIMER = null;
-        }, 1050);
+          LOGIN_INTRO_TIMER = setTimeout(function () {
+            view.classList.remove('login-stage-center');
+            LOGIN_INTRO_TIMER = null;
+          }, 980);
+        };
+        if (window.requestAnimationFrame) {
+          LOGIN_INTRO_RAF1 = window.requestAnimationFrame(function () {
+            LOGIN_INTRO_RAF1 = null;
+            LOGIN_INTRO_RAF2 = window.requestAnimationFrame(function () {
+              LOGIN_INTRO_RAF2 = null;
+              startCenter();
+            });
+          });
+        } else {
+          setTimeout(startCenter, 32);
+        }
       }
 
       function showLoginView() {
