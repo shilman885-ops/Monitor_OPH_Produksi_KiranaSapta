@@ -3467,6 +3467,11 @@
           return;
         }
         LOGIN_INTRO_PLAYED = true;
+        view.classList.remove('login-stage-center');
+        view.classList.add('login-stage-init');
+        var startCenter = function () {
+          view.classList.remove('login-stage-init');
+          view.classList.add('login-stage-center');
           LOGIN_INTRO_TIMER = setTimeout(function () {
             view.classList.remove('login-stage-center');
             LOGIN_INTRO_TIMER = null;
@@ -5414,7 +5419,11 @@
         return null;
       }
 
-      document.addEventListener('DOMContentLoaded', initApp);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
