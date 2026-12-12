@@ -1215,8 +1215,17 @@
 
     /* ================= LIVE MOTION, HOURLY CARDS & MODE MONITOR TV ================= */
     @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.35); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(1.35);
+      }
     }
 
     @keyframes cardFadeUp {
@@ -1224,6 +1233,7 @@
         opacity: 0;
         transform: translateY(10px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -1234,23 +1244,41 @@
       from {
         transform: scaleY(0);
       }
+
       to {
         transform: scaleY(1);
       }
     }
 
     @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     .anim-up {
       animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .anim-d1 { animation-delay: 0.04s; }
-    .anim-d2 { animation-delay: 0.09s; }
-    .anim-d3 { animation-delay: 0.14s; }
-    .anim-d4 { animation-delay: 0.19s; }
+
+    .anim-d1 {
+      animation-delay: 0.04s;
+    }
+
+    .anim-d2 {
+      animation-delay: 0.09s;
+    }
+
+    .anim-d3 {
+      animation-delay: 0.14s;
+    }
+
+    .anim-d4 {
+      animation-delay: 0.19s;
+    }
 
     .svg-bar-anim {
       transform-box: fill-box;
@@ -1281,10 +1309,21 @@
       animation: livePulse 1.6s ease-in-out infinite;
     }
 
-    .kpi-card.accent-hijau { border-top: 3px solid var(--green); }
-    .kpi-card.accent-kuning { border-top: 3px solid var(--amber); }
-    .kpi-card.accent-merah { border-top: 3px solid var(--red); }
-    .kpi-card.accent-navy { border-top: 3px solid var(--navy); }
+    .kpi-card.accent-hijau {
+      border-top: 3px solid var(--green);
+    }
+
+    .kpi-card.accent-kuning {
+      border-top: 3px solid var(--amber);
+    }
+
+    .kpi-card.accent-merah {
+      border-top: 3px solid var(--red);
+    }
+
+    .kpi-card.accent-navy {
+      border-top: 3px solid var(--navy);
+    }
 
     .kpi-progress {
       width: 100%;
@@ -1388,19 +1427,28 @@
       background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
       border-color: #A7F3D0;
     }
-    .slot-card.st-hijau::before { background: linear-gradient(180deg, #10B981, #059669); }
+
+    .slot-card.st-hijau::before {
+      background: linear-gradient(180deg, #10B981, #059669);
+    }
 
     .slot-card.st-kuning {
       background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
       border-color: #FDE68A;
     }
-    .slot-card.st-kuning::before { background: linear-gradient(180deg, #F59E0B, #D97706); }
+
+    .slot-card.st-kuning::before {
+      background: linear-gradient(180deg, #F59E0B, #D97706);
+    }
 
     .slot-card.st-merah {
       background: linear-gradient(135deg, #FFFFFF 0%, #FEF2F2 100%);
       border-color: #FECACA;
     }
-    .slot-card.st-merah::before { background: linear-gradient(180deg, #EF4444, #DC2626); }
+
+    .slot-card.st-merah::before {
+      background: linear-gradient(180deg, #EF4444, #DC2626);
+    }
 
     .slot-card.st-kosong {
       opacity: 0.72;
@@ -2040,16 +2088,47 @@
       background: #162340;
     }
 
-    body.tv-mode.tv-dark .svg-zone { fill: #059669; opacity: 0.14; }
-    body.tv-mode.tv-dark .svg-grid { stroke: #243454; }
-    body.tv-mode.tv-dark .svg-axis { fill: #94A3B8; }
-    body.tv-mode.tv-dark .svg-ghost { fill: #1A2744; stroke: #334870; }
-    body.tv-mode.tv-dark .svg-target-line { stroke: #38BDF8; }
-    body.tv-mode.tv-dark .svg-target-dot { fill: #38BDF8; }
-    body.tv-mode.tv-dark .svg-target-pill { fill: #38BDF8; }
-    body.tv-mode.tv-dark .svg-target-pill-txt { fill: #0B1120; }
-    body.tv-mode.tv-dark .svg-val-kg { fill: #CBD5E1; }
-    body.tv-mode.tv-dark .legend-target-line { background: #38BDF8; }
+    body.tv-mode.tv-dark .svg-zone {
+      fill: #059669;
+      opacity: 0.14;
+    }
+
+    body.tv-mode.tv-dark .svg-grid {
+      stroke: #243454;
+    }
+
+    body.tv-mode.tv-dark .svg-axis {
+      fill: #94A3B8;
+    }
+
+    body.tv-mode.tv-dark .svg-ghost {
+      fill: #1A2744;
+      stroke: #334870;
+    }
+
+    body.tv-mode.tv-dark .svg-target-line {
+      stroke: #38BDF8;
+    }
+
+    body.tv-mode.tv-dark .svg-target-dot {
+      fill: #38BDF8;
+    }
+
+    body.tv-mode.tv-dark .svg-target-pill {
+      fill: #38BDF8;
+    }
+
+    body.tv-mode.tv-dark .svg-target-pill-txt {
+      fill: #0B1120;
+    }
+
+    body.tv-mode.tv-dark .svg-val-kg {
+      fill: #CBD5E1;
+    }
+
+    body.tv-mode.tv-dark .legend-target-line {
+      background: #38BDF8;
+    }
 
     body.tv-mode.tv-dark .slot-card.st-hijau {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(17, 28, 51, 0.96) 62%);
@@ -2093,13 +2172,18 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
+
       body.tv-mode .main-container {
         padding: 12px 12px 62px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-up, .svg-bar-anim, .live-dot, .tv-ticker-track {
+
+      .anim-up,
+      .svg-bar-anim,
+      .live-dot,
+      .tv-ticker-track {
         animation: none !important;
       }
     }
@@ -2247,13 +2331,15 @@
         <!-- HEADER KHUSUS MODE LAYAR MONITOR TV -->
         <div id="tvHeaderBar" class="tv-header-bar">
           <div class="tv-brand-left">
-            <div class="brand-mark" style="width:44px;height:44px;border-radius:11px;" aria-label="Logo Kirana Sapta"></div>
+            <div class="brand-mark" style="width:44px;height:44px;border-radius:11px;" aria-label="Logo Kirana Sapta">
+            </div>
             <div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                 <div class="tv-title">PT KIRANA SAPTA - LIVE MONITORING OPH CRUMBING</div>
                 <span class="live-pill"><span class="live-dot"></span><span id="tvLiveBadgeText">LIVE</span></span>
               </div>
-              <div class="tv-sub">Target OPH Tetap: 8.000 Kg / Jam · <span id="tvActiveShift">Shift Aktif</span> · Auto-refresh <span id="tvRefreshCount" class="tabular">60</span>d</div>
+              <div class="tv-sub">Target OPH Tetap: 8.000 Kg / Jam · <span id="tvActiveShift">Shift Aktif</span> ·
+                Auto-refresh <span id="tvRefreshCount" class="tabular">60</span>d</div>
             </div>
           </div>
           <div class="tv-clock-box">
@@ -2261,8 +2347,10 @@
               <div id="tvClockTime" class="tv-clock-time tabular">00:00:00</div>
               <div id="tvClockDate" class="tv-clock-meta">WIB</div>
             </div>
-            <button type="button" id="btnExitTvIcon" class="tv-exit-icon-btn" aria-label="Keluar Mode Monitor TV" title="Keluar Mode Monitor TV">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" id="btnExitTvIcon" class="tv-exit-icon-btn" aria-label="Keluar Mode Monitor TV"
+              title="Keluar Mode Monitor TV">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M8 3v3a2 2 0 0 1-2 2H3"></path>
                 <path d="M21 8h-3a2 2 0 0 1-2-2V3"></path>
                 <path d="M3 16h3a2 2 0 0 1 2 2v3"></path>
@@ -2276,7 +2364,8 @@
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <h1 class="page-title">Dashboard Monitoring OPH</h1>
-              <span class="live-pill"><span class="live-dot"></span>LIVE · <span id="normalLiveClock" class="tabular">--:--:--</span> WIB</span>
+              <span class="live-pill"><span class="live-dot"></span>LIVE · <span id="normalLiveClock"
+                  class="tabular">--:--:--</span> WIB</span>
             </div>
             <p class="page-desc">Pantauan capaian output per jam, tren target 8.000 Kg, dan kendala produksi.</p>
           </div>
@@ -2549,7 +2638,8 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Master Data Produksi</h1>
-            <p class="page-desc">Kelola Produk/Grade, Kategori Downtime, dan Akun Pengguna (Tambah, Edit &amp; Hapus).</p>
+            <p class="page-desc">Kelola Produk/Grade, Kategori Downtime, dan Akun Pengguna (Tambah, Edit &amp; Hapus).
+            </p>
           </div>
           <button type="button" id="btnAddMasterItem" class="btn btn-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2578,7 +2668,8 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Kontrol Monitor TV Jarak Jauh</h1>
-            <p class="page-desc">Atur tampilan layar TV pabrik secara real-time (~0 detik via Firebase) langsung dari HP atau Laptop.</p>
+            <p class="page-desc">Atur tampilan layar TV pabrik secara real-time (~0 detik via Firebase) langsung dari HP
+              atau Laptop.</p>
           </div>
           <div id="tvConnStatusBadge"><span class="badge badge-netral">Memuat status...</span></div>
         </div>
@@ -2632,7 +2723,8 @@
 
               <div class="form-group">
                 <label class="form-label" for="tvCtrlPengumuman">Pesan Pengumuman Running Text (Opsional)</label>
-                <textarea id="tvCtrlPengumuman" class="form-control" placeholder="Contoh: BRIEFING PRODUKSI PUKUL 14:00 DI RUANG MEETING. Kosongkan jika hanya ingin menampilkan info OPH otomatis."></textarea>
+                <textarea id="tvCtrlPengumuman" class="form-control"
+                  placeholder="Contoh: BRIEFING PRODUKSI PUKUL 14:00 DI RUANG MEETING. Kosongkan jika hanya ingin menampilkan info OPH otomatis."></textarea>
               </div>
 
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
@@ -2652,17 +2744,21 @@
             <div class="card-head">
               <div>
                 <div class="card-title">Link Khusus TV &amp; Koneksi Real-Time (~0 Detik)</div>
-                <div class="card-subtitle">Buka Link TV di browser Smart TV / Mini PC agar otomatis tampil penuh tanpa login.</div>
+                <div class="card-subtitle">Buka Link TV di browser Smart TV / Mini PC agar otomatis tampil penuh tanpa
+                  login.</div>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="tvShareUrl">Link Khusus Layar Monitor TV (Read-Only)</label>
               <div style="display:flex; gap:8px;">
-                <input id="tvShareUrl" class="form-control tabular" type="text" readonly placeholder="Menyiapkan link...">
-                <button type="button" id="btnCopyTvUrl" class="btn btn-accent" style="flex-shrink:0;">Salin Link</button>
+                <input id="tvShareUrl" class="form-control tabular" type="text" readonly
+                  placeholder="Menyiapkan link...">
+                <button type="button" id="btnCopyTvUrl" class="btn btn-accent" style="flex-shrink:0;">Salin
+                  Link</button>
               </div>
-              <div class="form-hint">Bagikan/buka link ini di TV ruang produksi. Layar TV tidak dapat mengedit atau menghapus data.</div>
+              <div class="form-hint">Bagikan/buka link ini di TV ruang produksi. Layar TV tidak dapat mengedit atau
+                menghapus data.</div>
             </div>
 
             <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
@@ -2670,11 +2766,14 @@
             <form id="tvConnForm" onsubmit="return false;">
               <div class="form-group">
                 <label class="form-label" for="tvAccessKeyInput">Kunci Akses TV (min. 4 karakter)</label>
-                <input id="tvAccessKeyInput" class="form-control tabular" type="text" placeholder="Contoh: KIRANASAPTA" required>
+                <input id="tvAccessKeyInput" class="form-control tabular" type="text" placeholder="Contoh: KIRANASAPTA"
+                  required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="tvFirebaseUrlInput">URL Firebase Realtime Database (untuk Sinyal ~0 Detik)</label>
-                <input id="tvFirebaseUrlInput" class="form-control" type="url" placeholder="https://projek-anda-default-rtdb.asia-southeast1.firebasedatabase.app">
+                <label class="form-label" for="tvFirebaseUrlInput">URL Firebase Realtime Database (untuk Sinyal ~0
+                  Detik)</label>
+                <input id="tvFirebaseUrlInput" class="form-control" type="url"
+                  placeholder="https://projek-anda-default-rtdb.asia-southeast1.firebasedatabase.app">
                 <div class="form-hint">Kosongkan jika ingin memakai sinkronisasi standar 30 detik tanpa Firebase.</div>
               </div>
               <button type="submit" id="btnSaveTvConn" class="btn btn-primary btn-block">
@@ -2682,11 +2781,14 @@
               </button>
             </form>
 
-            <div style="margin-top:14px; padding:12px; border-radius:var(--radius-sm); background:var(--bg-subtle); border:1px solid var(--border); font-size:12px; color:var(--ink-secondary); line-height:1.55;">
+            <div
+              style="margin-top:14px; padding:12px; border-radius:var(--radius-sm); background:var(--bg-subtle); border:1px solid var(--border); font-size:12px; color:var(--ink-secondary); line-height:1.55;">
               <strong style="color:var(--ink-primary);">Cara cepat dapat URL Firebase Gratis (2 Menit):</strong><br>
               1. Buka <strong>console.firebase.google.com</strong> &rarr; buat proyek baru.<br>
-              2. Pilih <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> (lokasi Singapore, <em>Test Mode</em>).<br>
-              3. Salin URL database di bagian atas lalu tempel di kolom di atas &amp; klik <strong>Simpan &amp; Tes Koneksi</strong>.
+              2. Pilih <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> (lokasi Singapore,
+              <em>Test Mode</em>).<br>
+              3. Salin URL database di bagian atas lalu tempel di kolom di atas &amp; klik <strong>Simpan &amp; Tes
+                Koneksi</strong>.
             </div>
           </div>
         </div>
@@ -3974,7 +4076,7 @@
 
         loadDashboard(true);
         if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          try { document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+          try { document.documentElement.requestFullscreen().catch(function () { }); } catch (e) { }
         }
         showToast('Mode Monitor TV aktif. Klik ikon di pojok kanan atas atau tekan Esc untuk keluar.', 'success');
       }
@@ -3987,7 +4089,7 @@
           TV_STATE.refreshInterval = null;
         }
         if (document.fullscreenElement && document.exitFullscreen) {
-          try { document.exitFullscreen(); } catch (e) {}
+          try { document.exitFullscreen(); } catch (e) { }
         }
       }
 
@@ -4647,9 +4749,9 @@
         byId('btnExitTvIcon').addEventListener('click', function () {
           if (TV_STATE.isStandalone) {
             if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-              try { document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+              try { document.documentElement.requestFullscreen().catch(function () { }); } catch (e) { }
             } else if (document.fullscreenElement && document.exitFullscreen) {
-              try { document.exitFullscreen(); } catch (e) {}
+              try { document.exitFullscreen(); } catch (e) { }
             }
           } else {
             exitTvMode();

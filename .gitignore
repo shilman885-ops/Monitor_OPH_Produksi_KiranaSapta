@@ -1,0 +1,16 @@
+# Hanya file frontend publik (index.html, tv.html) yang dipush ke GitHub Pages.
+# Lindungi seluruh file backend Apps Script, konfigurasi clasp, dan dokumen internal:
+code.gs
+setup.gs
+appsscript.json
+.clasp.json
+.claspignore
+auto-push.ps1
+*.ps1
+*.bat
+*.sh
+*.md
+*.log
+node_modules/
+package.json
+package-lock.json
