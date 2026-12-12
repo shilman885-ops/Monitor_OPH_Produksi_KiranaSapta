@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT KIRANA SAPTA - LIVE MONITORING OPH CRUMBING</title>
+  <noscript><meta http-equiv="refresh" content="0;url=./?mode=tv&key=KIRANASAPTA"></noscript>
+</head>
+<body style="margin:0;background:#0B1120;color:#E2E8F0;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <div style="font-size:14px;">Membuka Monitor TV PT Kirana Sapta...</div>
+  <script>
+    (function () {
+      var key = 'KIRANASAPTA';
+      try {
+        var sp = new URLSearchParams(window.location.search || '');
+        var customKey = String(sp.get('key') || '').trim();
+        if (customKey) key = customKey;
+      } catch (e) {}
+      window.location.replace('./?mode=tv&key=' + encodeURIComponent(key));
+    })();
+  </script>
+</body>
+</html>
