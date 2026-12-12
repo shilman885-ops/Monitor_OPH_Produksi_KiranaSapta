@@ -3348,10 +3348,26 @@
       function handleForceLogout(msg) {
         APP.token = '';
         APP.user = null;
+        APP.recordMap = {};
         clearAllCache();
         clearAuthToken();
         closeModal();
         closeDrawer();
+        // Sapu bersih seluruh DOM sensitif agar tidak bisa diintip lewat console bypass pasca-logout
+        var wipeIds = ['dashContent', 'historyTableContainer', 'historyPagination', 'masterTableContainer', 'printArea'];
+        for (var w = 0; w < wipeIds.length; w++) {
+          var el = byId(wipeIds[w]);
+          if (el) el.innerHTML = '';
+        }
+        var wipeInputs = ['tvShareUrl', 'tvAccessKeyInput', 'tvFirebaseUrlInput', 'tvCtrlPengumuman'];
+        for (var wi = 0; wi < wipeInputs.length; wi++) {
+          var inp = byId(wipeInputs[wi]);
+          if (inp) inp.value = '';
+        }
+        if (byId('topUserName')) byId('topUserName').textContent = '-';
+        if (byId('topUserRole')) byId('topUserRole').textContent = '-';
+        var adminEls = document.querySelectorAll('.admin-only');
+        for (var a = 0; a < adminEls.length; a++) adminEls[a].classList.add('hidden');
         showLoginView();
         if (msg) showToast(msg, 'warning');
       }
