@@ -98,14 +98,39 @@
       cursor: not-allowed;
     }
 
-    /* ================= LOGIN SCREEN ================= */
+    /* ================= LOGIN SCREEN & SPLASH INTRO ANIMATION ================= */
+    @keyframes logoSplashIn {
+      0% {
+        opacity: 0;
+        transform: translateY(120px) scale(0.72);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(112px) scale(1.42);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(112px) scale(1.36);
+      }
+    }
+
+    @keyframes logoAuraPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(17, 105, 55, 0.28), 0 12px 32px rgba(17, 105, 55, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 0 18px rgba(17, 105, 55, 0), 0 14px 36px rgba(17, 105, 55, 0.24);
+      }
+    }
+
     .login-wrap {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(180deg, #F0F9F4 0%, #DCF2E5 100%);
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #EAF7F0 48%, #D6EFE0 100%);
+      overflow: hidden;
     }
 
     .login-card {
@@ -116,6 +141,13 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       padding: 32px 28px;
+      transition: background-color 0.65s ease, border-color 0.65s ease, box-shadow 0.65s ease;
+    }
+
+    .login-wrap.login-intro-splash .login-card {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
     }
 
     .brand-mark {
@@ -133,9 +165,46 @@
 
     .login-head {
       display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 12px;
       margin-bottom: 24px;
+    }
+
+    .login-brand-logo {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 22px rgba(17, 105, 55, 0.14);
+      transform: translateY(0) scale(1);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.8s ease;
+      will-change: transform;
+    }
+
+    .login-wrap.login-intro-splash .login-brand-logo {
+      transform: translateY(112px) scale(1.36);
+      animation: logoSplashIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoAuraPulse 1.4s ease-in-out 0.35s infinite;
+    }
+
+    .login-reveal-head {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease 0.16s, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+
+    .login-reveal-form {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease 0.28s, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+    }
+
+    .login-wrap.login-intro-splash .login-reveal-head,
+    .login-wrap.login-intro-splash .login-reveal-form {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
     }
 
     .login-title {
@@ -2269,8 +2338,10 @@
       .anim-up,
       .svg-bar-anim,
       .live-dot,
-      .tv-ticker-track {
+      .tv-ticker-track,
+      .login-brand-logo {
         animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -2279,46 +2350,48 @@
 <body>
 
   <!-- ================= LOGIN VIEW ================= -->
-  <div id="loginView" class="login-wrap">
+  <div id="loginView" class="login-wrap login-intro-splash">
     <div class="login-card">
       <div class="login-head">
-        <div class="brand-mark" aria-label="Logo Kirana Sapta"></div>
-        <div>
+        <div class="brand-mark login-brand-logo" aria-label="Logo Kirana Sapta"></div>
+        <div class="login-reveal-head">
           <div class="login-title">PT KIRANA SAPTA OPH</div>
           <div class="login-sub">Monitoring Output Per Jam Produksi</div>
         </div>
       </div>
 
-      <div id="previewNotice" class="preview-banner hidden">
-        <strong>Mode Pratinjau Offline:</strong> Halaman ini dibuka di luar Google Apps Script. Deploy ke Google Apps
-        Script untuk login dan membaca data live dari Google Sheets.
-      </div>
+      <div class="login-reveal-form">
+        <div id="previewNotice" class="preview-banner hidden">
+          <strong>Mode Pratinjau Offline:</strong> Halaman ini dibuka di luar Google Apps Script. Deploy ke Google Apps
+          Script untuk login dan membaca data live dari Google Sheets.
+        </div>
 
-      <form id="loginForm" onsubmit="return false;">
-        <div class="form-group">
-          <label class="form-label" for="loginUsername">Username</label>
-          <input id="loginUsername" class="form-control" type="text" list="savedUserList" autocomplete="username"
-            placeholder="Contoh: admin atau operator" required>
-          <datalist id="savedUserList"></datalist>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="loginPassword">Kata Sandi</label>
-          <div class="input-pass-wrap">
-            <input id="loginPassword" class="form-control" type="password" autocomplete="current-password"
-              placeholder="Masukkan kata sandi" required>
-            <button type="button" id="toggleLoginPass" class="pass-toggle" aria-label="Tampilkan sandi">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
+        <form id="loginForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">Username</label>
+            <input id="loginUsername" class="form-control" type="text" list="savedUserList" autocomplete="username"
+              placeholder="Contoh: admin atau operator" required>
+            <datalist id="savedUserList"></datalist>
           </div>
-        </div>
-        <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block" style="margin-top:8px;">
-          Masuk ke Sistem
-        </button>
-      </form>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Kata Sandi</label>
+            <div class="input-pass-wrap">
+              <input id="loginPassword" class="form-control" type="password" autocomplete="current-password"
+                placeholder="Masukkan kata sandi" required>
+              <button type="button" id="toggleLoginPass" class="pass-toggle" aria-label="Tampilkan sandi">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block" style="margin-top:8px;">
+            Masuk ke Sistem
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -3306,10 +3379,34 @@
         } catch (e) { }
       }
 
+      var LOGIN_INTRO_PLAYED = false;
+      var LOGIN_INTRO_TIMER = null;
+
+      function playLoginSplashIntro() {
+        var view = byId('loginView');
+        if (!view || TV_STATE.isStandalone) return;
+        if (LOGIN_INTRO_TIMER) {
+          clearTimeout(LOGIN_INTRO_TIMER);
+          LOGIN_INTRO_TIMER = null;
+        }
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || LOGIN_INTRO_PLAYED) {
+          view.classList.remove('login-intro-splash');
+          return;
+        }
+        LOGIN_INTRO_PLAYED = true;
+        view.classList.add('login-intro-splash');
+        LOGIN_INTRO_TIMER = setTimeout(function () {
+          view.classList.remove('login-intro-splash');
+          LOGIN_INTRO_TIMER = null;
+        }, 1050);
+      }
+
       function showLoginView() {
         byId('appShell').classList.add('hidden');
         byId('loginView').classList.remove('hidden');
         restoreSavedUsername();
+        playLoginSplashIntro();
       }
 
       function enterApp(bootData) {
