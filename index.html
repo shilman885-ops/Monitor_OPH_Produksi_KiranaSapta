@@ -719,6 +719,32 @@
       border-color: var(--red-border);
     }
 
+    .badge-istirahat {
+      background: #EFF6FF;
+      color: #0369A1;
+      border-color: #BAE6FD;
+    }
+
+    .break-toggle-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BAE6FD;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .break-toggle-box input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #0284C7;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .badge-netral {
       background: var(--bg-subtle);
       color: var(--ink-secondary);
@@ -1450,6 +1476,25 @@
       background: linear-gradient(180deg, #EF4444, #DC2626);
     }
 
+    .slot-card.st-istirahat {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+      border-color: #BAE6FD;
+    }
+
+    .slot-card.st-istirahat::before {
+      background: linear-gradient(180deg, #38BDF8, #0284C7);
+    }
+
+    .slot-card.st-istirahat .slot-pct-pill {
+      background: #E0F2FE;
+      color: #0369A1;
+      border-color: #BAE6FD;
+    }
+
+    .slot-card.st-istirahat .slot-bar-fill {
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+    }
+
     .slot-card.st-kosong {
       opacity: 0.72;
       background: var(--bg-subtle);
@@ -2145,6 +2190,27 @@
       border-color: rgba(248, 113, 113, 0.38);
     }
 
+    body.tv-mode.tv-dark .slot-card.st-istirahat {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(17, 28, 51, 0.96) 62%);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    body.tv-mode.tv-dark .badge-istirahat,
+    body.tv-mode.tv-dark .slot-card.st-istirahat .slot-pct-pill {
+      background: rgba(14, 165, 233, 0.18);
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    body.tv-mode.tv-dark .svg-break-box {
+      fill: rgba(14, 165, 233, 0.18);
+      stroke: rgba(56, 189, 248, 0.55);
+    }
+
+    body.tv-mode.tv-dark .svg-break-txt {
+      fill: #38BDF8;
+    }
+
     body.tv-mode.tv-dark .slot-card.st-hijau .slot-bar-fill {
       box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
     }
@@ -2493,7 +2559,15 @@
               </div>
             </div>
 
-            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0 16px;">
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0 14px;">
+
+            <label class="break-toggle-box" for="ophIsIstirahat">
+              <input type="checkbox" id="ophIsIstirahat">
+              <div>
+                <div style="font-size:13px; font-weight:700; color:#0369A1;">Tandai Slot Ini Sebagai Jam Istirahat (Break)</div>
+                <div style="font-size:11.5px; color:#0C4A6E;">Contoh: jam 12:00–13:00 istirahat. Target otomatis 0 Kg agar tidak menurunkan persentase capaian shift.</div>
+              </div>
+            </label>
 
             <div class="form-grid-3">
               <div class="form-group">
@@ -3014,6 +3088,7 @@
         if (s === 'Hijau') { cls = 'badge-hijau'; label = 'Tercapai'; }
         else if (s === 'Kuning') { cls = 'badge-kuning'; label = 'Waspada'; }
         else if (s === 'Merah') { cls = 'badge-merah'; label = 'Di Bawah Target'; }
+        else if (s === 'Istirahat') { cls = 'badge-istirahat'; label = 'Istirahat'; }
         return '<span class="badge ' + cls + '"><span class="badge-dot"></span>' + escapeHtml(label) + '</span>';
       }
 
@@ -3399,7 +3474,56 @@
         return { regu: regu, kodeWaktu: kodeWaktu };
       }
 
+      function applyIstirahatFormMode() {
+        var chk = byId('ophIsIstirahat');
+        var isBreak = Boolean(chk && chk.checked);
+        var inpAktual = byId('ophAktualKg');
+        var inpReject = byId('ophRejectKg');
+        var inpDt = byId('ophDowntimeMenit');
+        var selDt = byId('ophKategoriDowntime');
+        var selProd = byId('ophProduk');
+        var inpKet = byId('ophKeterangan');
+
+        if (isBreak) {
+          byId('ophTargetKg').value = '0 (Istirahat)';
+          inpAktual.value = '0';
+          inpAktual.readOnly = true;
+          inpAktual.required = false;
+          inpReject.value = '0';
+          inpReject.readOnly = true;
+          inpDt.value = '0';
+          inpDt.readOnly = true;
+          selDt.disabled = true;
+          selProd.disabled = true;
+          selProd.required = false;
+          if (!String(inpKet.value || '').trim()) {
+            inpKet.value = 'Jam Istirahat';
+          }
+        } else {
+          byId('ophTargetKg').value = fmtNum(FIXED_TARGET_OPH_KG);
+          inpAktual.readOnly = false;
+          inpAktual.required = true;
+          if (inpAktual.value === '0' && byId('ophIsEdit').value !== '1') inpAktual.value = '';
+          inpReject.readOnly = false;
+          inpDt.readOnly = false;
+          selDt.disabled = false;
+          selProd.disabled = false;
+          selProd.required = true;
+          if (String(inpKet.value || '').trim() === 'Jam Istirahat') {
+            inpKet.value = '';
+          }
+        }
+        updatePreviewMeter();
+      }
+
       function updatePreviewMeter() {
+        var isBreak = Boolean(byId('ophIsIstirahat') && byId('ophIsIstirahat').checked);
+        if (isBreak) {
+          byId('previewCapaianPct').textContent = 'ISTIRAHAT';
+          byId('previewStatusBadge').innerHTML = renderStatusBadge('Istirahat');
+          byId('ketReqMark').classList.add('hidden');
+          return;
+        }
         var targetKg = FIXED_TARGET_OPH_KG;
         var aktualKg = parseFloat(byId('ophAktualKg').value) || 0;
         var pct = targetKg > 0 ? Math.round((aktualKg / targetKg) * 1000) / 10 : 0;
@@ -3492,8 +3616,9 @@
         byId('ophDowntimeMenit').value = '0';
         byId('ophKategoriDowntime').value = 'Tidak Ada';
         byId('ophKeterangan').value = '';
+        if (byId('ophIsIstirahat')) byId('ophIsIstirahat').checked = false;
+        applyIstirahatFormMode();
 
-        updatePreviewMeter();
         fetchRecommendedOphCode();
       }
 
@@ -3512,15 +3637,17 @@
         setOphShiftDisplay(parsedShift.kodeWaktu, rec.slotJam);
         byId('ophProduk').value = rec.kodeProduk;
 
-        byId('ophTargetKg').value = fmtNum(FIXED_TARGET_OPH_KG);
+        var isBreakRec = (rec.statusCapaian === 'Istirahat' || rec.kodeProduk === 'ISTIRAHAT');
+        if (byId('ophIsIstirahat')) byId('ophIsIstirahat').checked = isBreakRec;
+        byId('ophTargetKg').value = isBreakRec ? '0 (Istirahat)' : fmtNum(FIXED_TARGET_OPH_KG);
         byId('ophAktualKg').value = rec.aktualKg;
         byId('ophRejectKg').value = rec.rejectKg;
         byId('ophDowntimeMenit').value = rec.downtimeMenit;
         byId('ophKategoriDowntime').value = rec.kategoriDowntime || 'Tidak Ada';
         byId('ophKeterangan').value = rec.keteranganKendala || '';
 
+        applyIstirahatFormMode();
         navigateTo('input');
-        updatePreviewMeter();
       }
 
       /* ======================================================================
@@ -3627,11 +3754,12 @@
         html += ''
           + '<div class="card cockpit-card anim-up anim-d2">'
           + '  <div class="card-head">'
-          + '    <div><div class="card-title">Tren Output Per Jam (Aktual vs Target 8.000 Kg)</div><div class="card-subtitle">Batang melewati garis putus-putus = Target tercapai</div></div>'
+          + '    <div><div class="card-title">Output Per Jam (Aktual vs Target 8.000 Kg)</div><div class="card-subtitle">Batang melewati garis putus-putus = Target tercapai</div></div>'
           + '    <div class="chart-legend">'
           + '      <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Tercapai (&ge;8.000 Kg)</span>'
           + '      <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>Waspada (85-99%)</span>'
           + '      <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Belum Tercapai (&lt;85%)</span>'
+          + '      <span class="legend-item"><span class="legend-dot" style="background:#0284C7;"></span>Istirahat</span>'
           + '      <span class="legend-item"><span class="legend-target-line"></span>Target 8.000 Kg</span>'
           + '    </div>'
           + '  </div>'
@@ -3696,7 +3824,13 @@
           var deltaHtml = '';
           var rightMeta = 'Target ' + fmtNum(FIXED_TARGET_OPH_KG) + ' Kg';
 
-          if (item.terisi) {
+          var isBreak = Boolean(item.isIstirahat || item.status === 'Istirahat');
+          if (isBreak) {
+            stClass = 'st-istirahat';
+            barPct = 100;
+            deltaHtml = '';
+            rightMeta = item.keterangan || 'Jam Istirahat';
+          } else if (item.terisi) {
             barPct = Math.min(100, Math.max(0, Number(item.persen) || 0));
             var slotTarget = item.targetKg > 0 ? item.targetKg : FIXED_TARGET_OPH_KG;
             var diffKg = Math.round((item.aktualKg - slotTarget) * 100) / 100;
@@ -3719,13 +3853,17 @@
           }
 
           var delaySec = (Math.min(i, 10) * 0.04).toFixed(2) + 's';
+          var pctLabel = isBreak ? 'BREAK' : (item.terisi ? (fmtNum(item.persen, 0) + '%') : '-');
+          var mainValHtml = isBreak
+            ? '<span style="font-size:15px;font-weight:700;color:#0369A1;">Jam Istirahat</span>'
+            : (item.terisi ? (fmtNum(item.aktualKg) + '<span class="slot-unit">Kg</span>') : '<span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Belum diisi</span>');
           html += '<div class="slot-card ' + stClass + ' anim-up" style="animation-delay:' + delaySec + ';">'
             + '<div class="slot-card-top">'
             + '  <span class="slot-time-chip tabular">' + clockIcon + '<span>' + escapeHtml(item.slotJam) + '</span></span>'
-            + '  <span class="slot-pct-pill tabular">' + (item.terisi ? (fmtNum(item.persen, 0) + '%') : '-') + '</span>'
+            + '  <span class="slot-pct-pill tabular">' + pctLabel + '</span>'
             + '</div>'
             + '<div class="slot-card-main">'
-            + '  <div class="slot-card-val tabular">' + (item.terisi ? (fmtNum(item.aktualKg) + '<span class="slot-unit">Kg</span>') : '<span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Belum diisi</span>') + '</div>'
+            + '  <div class="slot-card-val tabular">' + mainValHtml + '</div>'
             + deltaHtml
             + '</div>'
             + '<div class="slot-bar-track"><div class="slot-bar-fill" style="width:' + barPct + '%;"></div></div>'
@@ -4156,48 +4294,61 @@
           var hAktual = maxVal > 0 ? (item.aktualKg / maxVal) * chartH : 0;
           var by = yBase - hAktual;
 
-          // Kerangka target 8.000 Kg di belakang setiap batang agar selisih langsung terlihat
-          svg += '<rect class="svg-ghost" x="' + bx + '" y="' + yTarget + '" width="' + barW + '" height="' + Math.max(2, hTargetRef) + '" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"></rect>';
-
-          if (item.terisi) {
-            var barColor = '#DC2626';
-            var pctTextColor = '#DC2626';
-            var statusLabel = 'Belum Tercapai';
-            if (item.status === 'Hijau') {
-              barColor = '#059669';
-              pctTextColor = '#059669';
-              statusLabel = 'Tercapai';
-            } else if (item.status === 'Kuning') {
-              barColor = '#D97706';
-              pctTextColor = '#D97706';
-              statusLabel = 'Waspada';
-            }
-
-            var selisihKg = Math.round((item.aktualKg - slotTargetKg) * 100) / 100;
-            var selisihStr = (selisihKg >= 0 ? '+' : '') + fmtNum(selisihKg) + ' Kg';
-            var tooltipText = item.slotJam
-              + ' | Status: ' + statusLabel
-              + ' | Aktual: ' + fmtNum(item.aktualKg) + ' Kg'
-              + ' | Target: ' + fmtNum(slotTargetKg) + ' Kg'
-              + ' | Selisih: ' + selisihStr
-              + ' (' + fmtNum(item.persen, 1) + '%)'
-              + ' | Downtime: ' + item.downtimeMenit + ' mnt';
-
-            var labelYKg = Math.max(26, by - 6);
-            var labelYPct = Math.max(13, labelYKg - 12);
-            var delaySec = (s * 0.05).toFixed(2) + 's';
-
+          var isBreakSlot = Boolean(item.isIstirahat || item.status === 'Istirahat');
+          if (isBreakSlot) {
+            var breakH = Math.max(48, Math.round(hTargetRef * 0.55));
+            var breakY = yBase - breakH;
+            var breakTip = item.slotJam + ' | Status: Jam Istirahat | ' + (item.keterangan || 'Break Produksi');
             svg += '<g>';
-            svg += '<title>' + escapeHtml(tooltipText) + '</title>';
-            svg += '<rect class="svg-bar-anim" style="animation-delay:' + delaySec + ';" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + Math.max(3, hAktual) + '" rx="5" fill="' + barColor + '"></rect>';
-            if (item.aktualKg >= slotTargetKg) {
-              svg += '<circle cx="' + cx + '" cy="' + (by + 7) + '" r="3" fill="#FFFFFF" opacity="0.9"></circle>';
-            }
-            svg += '<text x="' + cx + '" y="' + labelYPct + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + pctTextColor + '">' + fmtNum(item.persen, 0) + '%</text>';
-            svg += '<text class="svg-val-kg" x="' + cx + '" y="' + labelYKg + '" text-anchor="middle" font-size="9.5" font-weight="500" fill="#475569">' + fmtNum(item.aktualKg) + '</text>';
+            svg += '<title>' + escapeHtml(breakTip) + '</title>';
+            svg += '<rect class="svg-break-box" x="' + bx + '" y="' + breakY + '" width="' + barW + '" height="' + breakH + '" rx="6" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3"></rect>';
+            svg += '<text class="svg-break-txt" x="' + cx + '" y="' + (breakY + breakH / 2 + 3) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369A1">BREAK</text>';
+            svg += '<text class="svg-break-txt" x="' + cx + '" y="' + (breakY - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">Istirahat</text>';
             svg += '</g>';
           } else {
-            svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase - 6) + '" text-anchor="middle" font-size="9.5" fill="#94A3B8">-</text>';
+            // Kerangka target 8.000 Kg di belakang setiap batang agar selisih langsung terlihat
+            svg += '<rect class="svg-ghost" x="' + bx + '" y="' + yTarget + '" width="' + barW + '" height="' + Math.max(2, hTargetRef) + '" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"></rect>';
+
+            if (item.terisi) {
+              var barColor = '#DC2626';
+              var pctTextColor = '#DC2626';
+              var statusLabel = 'Belum Tercapai';
+              if (item.status === 'Hijau') {
+                barColor = '#059669';
+                pctTextColor = '#059669';
+                statusLabel = 'Tercapai';
+              } else if (item.status === 'Kuning') {
+                barColor = '#D97706';
+                pctTextColor = '#D97706';
+                statusLabel = 'Waspada';
+              }
+
+              var selisihKg = Math.round((item.aktualKg - slotTargetKg) * 100) / 100;
+              var selisihStr = (selisihKg >= 0 ? '+' : '') + fmtNum(selisihKg) + ' Kg';
+              var tooltipText = item.slotJam
+                + ' | Status: ' + statusLabel
+                + ' | Aktual: ' + fmtNum(item.aktualKg) + ' Kg'
+                + ' | Target: ' + fmtNum(slotTargetKg) + ' Kg'
+                + ' | Selisih: ' + selisihStr
+                + ' (' + fmtNum(item.persen, 1) + '%)'
+                + ' | Downtime: ' + item.downtimeMenit + ' mnt';
+
+              var labelYKg = Math.max(26, by - 6);
+              var labelYPct = Math.max(13, labelYKg - 12);
+              var delaySec = (s * 0.05).toFixed(2) + 's';
+
+              svg += '<g>';
+              svg += '<title>' + escapeHtml(tooltipText) + '</title>';
+              svg += '<rect class="svg-bar-anim" style="animation-delay:' + delaySec + ';" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + Math.max(3, hAktual) + '" rx="5" fill="' + barColor + '"></rect>';
+              if (item.aktualKg >= slotTargetKg) {
+                svg += '<circle cx="' + cx + '" cy="' + (by + 7) + '" r="3" fill="#FFFFFF" opacity="0.9"></circle>';
+              }
+              svg += '<text x="' + cx + '" y="' + labelYPct + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + pctTextColor + '">' + fmtNum(item.persen, 0) + '%</text>';
+              svg += '<text class="svg-val-kg" x="' + cx + '" y="' + labelYKg + '" text-anchor="middle" font-size="9.5" font-weight="500" fill="#475569">' + fmtNum(item.aktualKg) + '</text>';
+              svg += '</g>';
+            } else {
+              svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase - 6) + '" text-anchor="middle" font-size="9.5" fill="#94A3B8">-</text>';
+            }
           }
 
           svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase + 19) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569">' + escapeHtml(item.labelSingkat) + '</text>';
@@ -4842,6 +4993,9 @@
         }
         byId('ophAktualKg').addEventListener('input', updatePreviewMeter);
         byId('ophDowntimeMenit').addEventListener('input', updatePreviewMeter);
+        if (byId('ophIsIstirahat')) {
+          byId('ophIsIstirahat').addEventListener('change', applyIstirahatFormMode);
+        }
 
         byId('btnResetOphForm').addEventListener('click', resetOphForm);
         byId('btnCancelEditOph').addEventListener('click', function () {
@@ -4876,22 +5030,24 @@
         byId('ophForm').addEventListener('submit', function (e) {
           e.preventDefault();
           var btn = byId('btnSaveOph');
+          var isBreakSubmit = Boolean(byId('ophIsIstirahat') && byId('ophIsIstirahat').checked);
           var payload = {
             isEdit: byId('ophIsEdit').value === '1',
+            isIstirahat: isBreakSubmit,
             kodeOPH: String(byId('ophKode').value || '').trim(),
             tanggal: String(byId('ophTanggal').value || '').trim(),
             reguShift: String(byId('ophReguShift').value || 'Shift A').trim(),
             kodeWaktuShift: String(byId('ophKodeWaktu').value || '1').trim(),
             slotJam: String(byId('ophSlotJam').value || '').trim(),
-            kodeProduk: String(byId('ophProduk').value || '').trim(),
+            kodeProduk: isBreakSubmit ? 'ISTIRAHAT' : String(byId('ophProduk').value || '').trim(),
             targetBale: 0,
-            targetKg: FIXED_TARGET_OPH_KG,
+            targetKg: isBreakSubmit ? 0 : FIXED_TARGET_OPH_KG,
             aktualBale: 0,
-            aktualKg: Number(byId('ophAktualKg').value || 0),
+            aktualKg: isBreakSubmit ? 0 : Number(byId('ophAktualKg').value || 0),
             rejectBale: 0,
-            rejectKg: Number(byId('ophRejectKg').value || 0),
-            downtimeMenit: Number(byId('ophDowntimeMenit').value || 0),
-            kategoriDowntime: String(byId('ophKategoriDowntime').value || 'Tidak Ada'),
+            rejectKg: isBreakSubmit ? 0 : Number(byId('ophRejectKg').value || 0),
+            downtimeMenit: isBreakSubmit ? 0 : Number(byId('ophDowntimeMenit').value || 0),
+            kategoriDowntime: isBreakSubmit ? 'Istirahat' : String(byId('ophKategoriDowntime').value || 'Tidak Ada'),
             keteranganKendala: String(byId('ophKeterangan').value || '').trim()
           };
 
