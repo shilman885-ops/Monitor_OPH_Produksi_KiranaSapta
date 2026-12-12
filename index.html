@@ -1,29 +1,4919 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>"TULIS NAMA WEB APP KALIAN DISINI"</title> 
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>PT KIRANA SAPTA OPH</title>
+  <meta id="tvBootMeta" data-boot="__TV_BOOT_JSON__">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
+    :root {
+      --bg-page: #F0F9F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6F4EC;
+      --border: #CBE7D6;
+      --border-strong: #9FD4B5;
+      --ink-primary: #0B2B1A;
+      --ink-secondary: #2F5A42;
+      --ink-muted: #527963;
+      --navy: #116937;
+      --navy-hover: #0C522B;
+      --accent: #15803D;
+      --accent-soft: #DCFCE7;
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --green-text: #065F46;
+      --green-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-text: #92400E;
+      --amber-border: #FDE68A;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-text: #991B1B;
+      --red-border: #FECACA;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(11, 43, 26, 0.06);
+      --shadow-sm: 0 2px 8px rgba(11, 43, 26, 0.07);
+      --shadow-md: 0 10px 28px rgba(11, 43, 26, 0.12);
+      --ease: all 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      overflow: hidden; /* Biar ga ada scrollbar */
-      background-color: #0d1117; /* Warna background gelap biar pas loading ga silau */
     }
-    iframe {
+
+    html,
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
       border: none;
-      width: 100vw;
-      height: 100vh;
+      background: transparent;
+      transition: var(--ease);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #F0F9F4 0%, #DCF2E5 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 32px 28px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #FFFFFF url("data:image/png;base64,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") center/cover no-repeat;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .login-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .login-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .login-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .preview-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* ================= APP SHELL & NAVBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-brand .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .brand-text-wrap {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+
+    .role-pill {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .role-pill.admin {
+      background: #116937;
+      color: #FFFFFF;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= BUTTONS & FORMS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: #1E40AF;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: #B91C1C;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .btn-block {
+      width: 100%;
+      height: 42px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
       display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-label .req {
+      color: var(--red);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      transition: var(--ease);
+    }
+
+    .form-control:hover {
+      border-color: #94A3B8;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .form-control[readonly] {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    textarea.form-control {
+      height: auto;
+      padding: 10px 12px;
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .input-pass-wrap {
+      position: relative;
+    }
+
+    .input-pass-wrap .form-control {
+      padding-right: 40px;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+    }
+
+    .pass-toggle:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* ================= CARDS & FILTER BAR ================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      padding: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .filter-bar .form-group {
+      margin-bottom: 0;
+    }
+
+    .filter-bar .form-control {
+      height: 36px;
+      font-size: 13px;
+    }
+
+    /* ================= KPI GRID (2-4 KOLOM ANTI-TUMPUK) ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      transition: var(--ease);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    /* ================= CHARTS & ANALYTICS GRID ================= */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .downtime-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dt-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+
+    .dt-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dt-val {
+      color: var(--ink-secondary);
+      font-size: 12px;
+    }
+
+    .dt-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .dt-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+      transition: width 0.35s ease;
+    }
+
+    /* ================= BADGES ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge-hijau {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-kuning {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-merah {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .badge-netral {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+
+    /* ================= FLUID RESPONSIVE TABLE (ANTI-KEPOTONG) ================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(11.5px, 1.15vw, 13px);
+      text-align: left;
+    }
+
+    table.data-table thead th {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: clamp(10.5px, 1vw, 11.5px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-primary);
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .cell-main {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .cell-sub {
+      font-size: 0.9em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .cell-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* ================= PAGINATION ================= */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .pagination-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= PREVIEW ACHIEVEMENT BOX ================= */
+    .preview-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .preview-meter-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ================= SUB-TABS (MASTER DATA) ================= */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .subtab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid transparent;
+    }
+
+    .subtab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .subtab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #BFDBFE;
+      font-weight: 600;
+    }
+
+    /* ================= MOBILE BOTTOM NAV & DRAWER ================= */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .mnav-btn.active {
+      color: var(--navy);
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+
+    .drawer-backdrop,
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .drawer-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border-radius: 18px 18px 0 0;
+      padding: 18px 18px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .drawer-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-align: left;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .drawer-item.danger {
+      color: var(--red-text);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* ================= TOAST ================= */
+    .toast-stack {
+      position: fixed;
+      top: 74px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: slideIn 0.2s ease;
+    }
+
+    .toast.success {
+      background: #065F46;
+    }
+
+    .toast.error {
+      background: #991B1B;
+    }
+
+    .toast.warning {
+      background: #92400E;
+    }
+
+    /* ================= LOADING SPINNER ================= */
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .loading-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* ================= PRINT / PDF AREA ================= */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      #loginView,
+      #appShell,
+      #toastStack,
+      #modalRoot,
+      #drawerRoot {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        padding: 0;
+        font-size: 11px;
+      }
+
+      .print-head {
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .print-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .print-meta {
+        font-size: 10.5px;
+        color: #334155;
+        margin-top: 3px;
+      }
+
+      .print-kpi {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-kpi-box {
+        border: 1px solid #CBD5E1;
+        padding: 8px;
+        border-radius: 6px;
+      }
+
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 5px 6px;
+        text-align: left;
+      }
+
+      table.print-table th {
+        background: #F1F5F9;
+        font-weight: 700;
+      }
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .desktop-nav,
+      .desktop-only {
+        display: none !important;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .main-container {
+        padding: 14px 12px 86px;
+      }
+
+      .topbar-inner {
+        padding: 0 12px;
+        height: 54px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .kpi-grid {
+        gap: 8px;
+      }
+
+      .kpi-card {
+        padding: 11px 12px;
+      }
+
+      .kpi-value {
+        font-size: 18px;
+      }
+
+      .form-grid-2,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      table.data-table {
+        font-size: 11px;
+      }
+
+      table.data-table thead th,
+      table.data-table tbody td {
+        padding: 7px 6px;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= LIVE MOTION, HOURLY CARDS & MODE MONITOR TV ================= */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes barGrow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .anim-up {
+      animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-d1 { animation-delay: 0.04s; }
+    .anim-d2 { animation-delay: 0.09s; }
+    .anim-d3 { animation-delay: 0.14s; }
+    .anim-d4 { animation-delay: 0.19s; }
+
+    .svg-bar-anim {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    .kpi-card.accent-hijau { border-top: 3px solid var(--green); }
+    .kpi-card.accent-kuning { border-top: 3px solid var(--amber); }
+    .kpi-card.accent-merah { border-top: 3px solid var(--red); }
+    .kpi-card.accent-navy { border-top: 3px solid var(--navy); }
+
+    .kpi-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .kpi-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Cockpit 1 Layar: Grafik Batang (Kiri) + Papan Kartu Per Jam (Kanan) */
+    .cockpit-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    .cockpit-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .dt-inline-strip {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .dt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .slot-board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .slot-board-grid.slots-1col,
+    .slot-board-grid.slots-few {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .slot-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px 10px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .slot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slot-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--border-strong);
+    }
+
+    .slot-card.st-hijau {
+      background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
+      border-color: #A7F3D0;
+    }
+    .slot-card.st-hijau::before { background: linear-gradient(180deg, #10B981, #059669); }
+
+    .slot-card.st-kuning {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
+      border-color: #FDE68A;
+    }
+    .slot-card.st-kuning::before { background: linear-gradient(180deg, #F59E0B, #D97706); }
+
+    .slot-card.st-merah {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FEF2F2 100%);
+      border-color: #FECACA;
+    }
+    .slot-card.st-merah::before { background: linear-gradient(180deg, #EF4444, #DC2626); }
+
+    .slot-card.st-kosong {
+      opacity: 0.72;
+      background: var(--bg-subtle);
+      border-style: dashed;
+    }
+
+    .slot-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .slot-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .slot-card.st-hijau .slot-pct-pill {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .slot-card.st-kuning .slot-pct-pill {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .slot-card.st-merah .slot-pct-pill {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .slot-card-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .slot-card-val {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .slot-unit {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 2px;
+    }
+
+    .slot-delta-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .slot-delta-pill.pos {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .slot-delta-pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .slot-delta-pill.neg {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .slot-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+
+    .slot-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slot-card.st-hijau .slot-bar-fill {
+      background: linear-gradient(90deg, #059669, #34D399);
+    }
+
+    .slot-card.st-kuning .slot-bar-fill {
+      background: linear-gradient(90deg, #D97706, #FBBF24);
+    }
+
+    .slot-card.st-merah .slot-bar-fill {
+      background: linear-gradient(90deg, #DC2626, #F87171);
+    }
+
+    .slot-card-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .slot-meta-right {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .legend-target-line {
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--navy);
+      display: inline-block;
+    }
+
+    /* TV Monitor Mode Header & Ticker (Tersembunyi di mode normal) */
+    .tv-header-bar,
+    .tv-ticker-bar {
+      display: none;
+    }
+
+    body.tv-mode .topbar,
+    body.tv-mode .mobile-bottom-nav,
+    body.tv-mode .normal-dash-head,
+    body.tv-mode .filter-bar,
+    body.tv-mode .tv-hide-in-tv {
+      display: none !important;
+    }
+
+    body.tv-mode .main-container {
+      max-width: 100%;
+      padding: 12px 18px 54px;
+    }
+
+    body.tv-mode .tv-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.tv-mode .kpi-grid {
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    body.tv-mode .kpi-card {
+      padding: 10px 14px;
+    }
+
+    body.tv-mode .card {
+      padding: 14px;
+    }
+
+    body.tv-mode .card-head {
+      margin-bottom: 10px;
+    }
+
+    body.tv-mode .cockpit-grid {
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .tv-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tv-title {
+      font-size: clamp(15px, 1.55vw, 20px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .tv-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .tv-clock-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tv-clock-time {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .tv-clock-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .tv-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tv-exit-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
+      transition: var(--ease);
+      flex-shrink: 0;
+    }
+
+    .tv-exit-icon-btn:hover {
+      opacity: 1;
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+      transform: scale(1.05);
+    }
+
+    body.tv-mode .kpi-value {
+      font-size: clamp(22px, 2.3vw, 30px);
+    }
+
+    body.tv-mode .slot-card-val {
+      font-size: clamp(16px, 1.5vw, 20px);
+    }
+
+    @media (max-width: 1080px) {
+      .cockpit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 901px) and (max-width: 1080px) {
+      body.tv-mode .cockpit-grid {
+        grid-template-columns: 1.32fr 1fr;
+      }
+    }
+
+    body.tv-mode .tv-ticker-bar {
+      display: flex;
+      align-items: center;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      z-index: 50;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-top: 2px solid var(--accent);
+      overflow: hidden;
+    }
+
+    /* Kunci 1 Layar Penuh (Zero Scroll) untuk Mode Monitor TV pada Layar Desktop/TV >= 901px */
+    @media (min-width: 901px) {
+      body.tv-mode {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      body.tv-mode #appShell {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      body.tv-mode .main-container {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 14px 44px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      body.tv-mode #page-dashboard {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      body.tv-mode #dashContent {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      body.tv-mode .tv-header-bar {
+        flex: 0 0 auto;
+        padding: 8px 14px;
+        margin-bottom: 8px;
+      }
+
+      body.tv-mode .kpi-grid {
+        flex: 0 0 auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      body.tv-mode .kpi-card {
+        padding: 8px 12px;
+      }
+
+      body.tv-mode .kpi-top {
+        margin-bottom: 2px;
+      }
+
+      body.tv-mode .kpi-value {
+        font-size: clamp(18px, 1.9vw, 26px);
+      }
+
+      body.tv-mode .kpi-progress {
+        margin-top: 5px;
+        height: 5px;
+      }
+
+      body.tv-mode .kpi-sub {
+        margin-top: 3px;
+        font-size: 11px;
+      }
+
+      body.tv-mode .cockpit-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-columns: 1.32fr 1fr;
+        gap: 10px;
+        margin-bottom: 0;
+        overflow: hidden;
+      }
+
+      body.tv-mode .cockpit-card {
+        height: 100%;
+        min-height: 0;
+        padding: 10px 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body.tv-mode .cockpit-card .card-head {
+        flex: 0 0 auto;
+        margin-bottom: 6px;
+        gap: 6px;
+      }
+
+      body.tv-mode .cockpit-card .card-title {
+        font-size: clamp(13px, 1.15vw, 16px);
+      }
+
+      body.tv-mode .cockpit-card .card-subtitle {
+        font-size: 11px;
+      }
+
+      body.tv-mode .chart-wrap {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.tv-mode .chart-wrap svg {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100%;
+        max-height: 100%;
+        min-width: 0 !important;
+        display: block;
+      }
+
+      body.tv-mode .dt-inline-strip {
+        flex: 0 0 auto;
+        margin-top: 6px;
+        padding-top: 6px;
+        font-size: 11px;
+      }
+
+      body.tv-mode .slot-board-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(0, 1fr);
+        align-content: stretch;
+        gap: 7px;
+        overflow: hidden;
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-few {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        align-content: start;
+        gap: 12px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-3col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-4col {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      body.tv-mode .slot-card {
+        min-height: 0;
+        padding: 8px 12px 8px 15px;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col .slot-card,
+      body.tv-mode .slot-board-grid.slots-few .slot-card {
+        padding: 12px 16px 12px 19px;
+        gap: 7px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-few .slot-card {
+        min-height: 128px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col .slot-card-val,
+      body.tv-mode .slot-board-grid.slots-few .slot-card-val {
+        font-size: clamp(22px, 2.2vw, 32px);
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col .slot-pct-pill,
+      body.tv-mode .slot-board-grid.slots-few .slot-pct-pill {
+        font-size: clamp(13px, 1.2vw, 17px);
+        padding: 3px 11px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col .slot-time-chip,
+      body.tv-mode .slot-board-grid.slots-few .slot-time-chip {
+        font-size: clamp(11px, 0.95vw, 13px);
+        padding: 4px 10px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-1col .slot-bar-track,
+      body.tv-mode .slot-board-grid.slots-few .slot-bar-track {
+        height: 7px;
+      }
+
+      body.tv-mode .slot-card-val {
+        font-size: clamp(15px, 1.45vw, 22px);
+      }
+
+      body.tv-mode .slot-pct-pill {
+        font-size: clamp(11px, 0.95vw, 13.5px);
+      }
+
+      body.tv-mode .slot-time-chip {
+        font-size: clamp(10px, 0.82vw, 11.5px);
+      }
+
+      body.tv-mode .slot-delta-pill {
+        font-size: clamp(10px, 0.8vw, 11.5px);
+      }
+
+      body.tv-mode .slot-card-sub {
+        font-size: 10px;
+      }
+
+      body.tv-mode .slot-card-sub .badge {
+        padding: 1px 6px;
+        font-size: 10px;
+      }
+
+      body.tv-mode .slot-board-grid.slots-4col .slot-delta-pill,
+      body.tv-mode .slot-board-grid.slots-4col .slot-meta-right {
+        display: none;
+      }
+
+      body.tv-mode .tv-ticker-bar {
+        height: 38px;
+      }
+    }
+
+    .tv-ticker-badge {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0 16px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 2;
+    }
+
+    .tv-ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .tv-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 40px;
+      padding-left: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      animation: tickerMove 34s linear infinite;
+    }
+
+    .tv-ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-sep {
+      color: #60A5FA;
+      font-weight: 700;
+    }
+
+    /* Mode Monitor TV — Tema Gelap Control Room (24 Jam) */
+    body.tv-mode.tv-dark {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      --bg-page: #0B1120;
+      --bg-surface: #111C33;
+      --bg-subtle: #1A2744;
+      --border: #243454;
+      --border-strong: #334870;
+      --navy: #0F172A;
+      --accent: #10B981;
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-text: #34D399;
+      --green-border: rgba(52, 211, 153, 0.35);
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --amber-text: #FBBF24;
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-text: #F87171;
+      --red-border: rgba(248, 113, 113, 0.35);
+    }
+
+    body.tv-mode.tv-dark .btn-outline,
+    body.tv-mode.tv-dark .icon-btn {
+      background: #1A2744;
+      color: #E2E8F0;
+      border-color: #334870;
+    }
+
+    body.tv-mode.tv-dark .btn-outline:hover,
+    body.tv-mode.tv-dark .icon-btn:hover {
+      background: #243454;
+    }
+
+    body.tv-mode.tv-dark table.data-table tbody tr:hover {
+      background: #162340;
+    }
+
+    body.tv-mode.tv-dark .svg-zone { fill: #059669; opacity: 0.14; }
+    body.tv-mode.tv-dark .svg-grid { stroke: #243454; }
+    body.tv-mode.tv-dark .svg-axis { fill: #94A3B8; }
+    body.tv-mode.tv-dark .svg-ghost { fill: #1A2744; stroke: #334870; }
+    body.tv-mode.tv-dark .svg-target-line { stroke: #38BDF8; }
+    body.tv-mode.tv-dark .svg-target-dot { fill: #38BDF8; }
+    body.tv-mode.tv-dark .svg-target-pill { fill: #38BDF8; }
+    body.tv-mode.tv-dark .svg-target-pill-txt { fill: #0B1120; }
+    body.tv-mode.tv-dark .svg-val-kg { fill: #CBD5E1; }
+    body.tv-mode.tv-dark .legend-target-line { background: #38BDF8; }
+
+    body.tv-mode.tv-dark .slot-card.st-hijau {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(17, 28, 51, 0.96) 62%);
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+
+    body.tv-mode.tv-dark .slot-card.st-kuning {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(17, 28, 51, 0.96) 62%);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    body.tv-mode.tv-dark .slot-card.st-merah {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(17, 28, 51, 0.96) 62%);
+      border-color: rgba(248, 113, 113, 0.38);
+    }
+
+    body.tv-mode.tv-dark .slot-card.st-hijau .slot-bar-fill {
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+
+    body.tv-mode.tv-dark .slot-card.st-kuning .slot-bar-fill {
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+
+    body.tv-mode.tv-dark .slot-card.st-merah .slot-bar-fill {
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+    }
+
+    body.tv-mode.tv-dark .slot-time-chip {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: #E2E8F0;
+    }
+
+    body.tv-mode.tv-dark .slot-bar-track {
+      background: rgba(148, 163, 184, 0.18);
+    }
+
+    @media (max-width: 768px) {
+      .slot-board-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      body.tv-mode .main-container {
+        padding: 12px 12px 62px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-up, .svg-bar-anim, .live-dot, .tv-ticker-track {
+        animation: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <iframe src=https://script.google.com/macros/s/AKfycbzE8BEEbQfoqYIEFORYX6bP8pjEkqOVxiEuKxmLmT5ATuW849cRDO8D-Op-mV4D4Er4xA/exec></iframe>
+  <!-- ================= LOGIN VIEW ================= -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-mark" aria-label="Logo Kirana Sapta"></div>
+        <div>
+          <div class="login-title">PT KIRANA SAPTA OPH</div>
+          <div class="login-sub">Monitoring Output Per Jam Produksi</div>
+        </div>
+      </div>
 
+      <div id="previewNotice" class="preview-banner hidden">
+        <strong>Mode Pratinjau Offline:</strong> Halaman ini dibuka di luar Google Apps Script. Deploy ke Google Apps
+        Script untuk login dan membaca data live dari Google Sheets.
+      </div>
+
+      <form id="loginForm" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">Username</label>
+          <input id="loginUsername" class="form-control" type="text" list="savedUserList" autocomplete="username"
+            placeholder="Contoh: admin atau operator" required>
+          <datalist id="savedUserList"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Kata Sandi</label>
+          <div class="input-pass-wrap">
+            <input id="loginPassword" class="form-control" type="password" autocomplete="current-password"
+              placeholder="Masukkan kata sandi" required>
+            <button type="button" id="toggleLoginPass" class="pass-toggle" aria-label="Tampilkan sandi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block" style="margin-top:8px;">
+          Masuk ke Sistem
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-mark" aria-label="Logo Kirana Sapta"></div>
+          <div class="brand-text-wrap">
+            <div class="brand-name">PT KIRANA SAPTA OPH</div>
+            <div class="brand-tagline">Monitoring OPH Produksi</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" id="desktopNav">
+          <button type="button" class="nav-btn active" data-nav="dashboard">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="input">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+            <span>Input OPH</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="history">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M16 13H8"></path>
+              <path d="M16 17H8"></path>
+            </svg>
+            <span>Riwayat & Laporan</span>
+          </button>
+          <button type="button" class="nav-btn admin-only hidden" data-nav="master">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+              </path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Master Data</span>
+          </button>
+          <button type="button" class="nav-btn admin-only hidden" data-nav="tvcontrol">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span>Kontrol TV</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="btnRefreshAll" class="icon-btn" title="Muat ulang data terbaru dari Google Sheets">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+            <span class="desktop-only">Refresh</span>
+          </button>
+          <div class="user-chip desktop-only">
+            <span id="topUserName">-</span>
+            <span id="topUserRole" class="role-pill">-</span>
+          </div>
+          <button type="button" id="btnLogoutDesktop" class="icon-btn danger desktop-only" title="Keluar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== PAGE: DASHBOARD ==================== -->
+      <section id="page-dashboard" class="app-page">
+        <!-- HEADER KHUSUS MODE LAYAR MONITOR TV -->
+        <div id="tvHeaderBar" class="tv-header-bar">
+          <div class="tv-brand-left">
+            <div class="brand-mark" style="width:44px;height:44px;border-radius:11px;" aria-label="Logo Kirana Sapta"></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="tv-title">PT KIRANA SAPTA - LIVE MONITORING OPH CRUMBING</div>
+                <span class="live-pill"><span class="live-dot"></span><span id="tvLiveBadgeText">LIVE</span></span>
+              </div>
+              <div class="tv-sub">Target OPH Tetap: 8.000 Kg / Jam · <span id="tvActiveShift">Shift Aktif</span> · Auto-refresh <span id="tvRefreshCount" class="tabular">60</span>d</div>
+            </div>
+          </div>
+          <div class="tv-clock-box">
+            <div style="text-align:right;">
+              <div id="tvClockTime" class="tv-clock-time tabular">00:00:00</div>
+              <div id="tvClockDate" class="tv-clock-meta">WIB</div>
+            </div>
+            <button type="button" id="btnExitTvIcon" class="tv-exit-icon-btn" aria-label="Keluar Mode Monitor TV" title="Keluar Mode Monitor TV">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3v3a2 2 0 0 1-2 2H3"></path>
+                <path d="M21 8h-3a2 2 0 0 1-2-2V3"></path>
+                <path d="M3 16h3a2 2 0 0 1 2 2v3"></path>
+                <path d="M16 21v-3a2 2 0 0 1 2-2h3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="page-header normal-dash-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h1 class="page-title">Dashboard Monitoring OPH</h1>
+              <span class="live-pill"><span class="live-dot"></span>LIVE · <span id="normalLiveClock" class="tabular">--:--:--</span> WIB</span>
+            </div>
+            <p class="page-desc">Pantauan capaian output per jam, tren target 8.000 Kg, dan kendala produksi.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnEnterTvMode" class="btn btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>Mode Monitor TV</span>
+            </button>
+            <button type="button" id="btnQuickInput" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+              <span>Catat Output Jam Ini</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="form-group">
+            <label class="form-label" for="dashDate">Tanggal Produksi</label>
+            <input id="dashDate" class="form-control" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dashShift">Shift</label>
+            <select id="dashShift" class="form-control">
+              <option value="auto" selected>Otomatis (Reset Tiap Ganti Shift)</option>
+              <option value="Semua">Semua Shift</option>
+              <option value="1">1 - Shift Pagi (08:00-16:00)</option>
+              <option value="2">2 - Shift Sore (16:00-24:00)</option>
+              <option value="3">3 - Shift Malam (24:00-08:00)</option>
+              <option value="Shift A">Regu Shift A</option>
+              <option value="Shift B">Regu Shift B</option>
+              <option value="Shift C">Regu Shift C</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="button" id="btnApplyDashFilter" class="btn btn-outline" style="width:100%; height:36px;">
+              Terapkan Filter
+            </button>
+          </div>
+        </div>
+
+        <div id="dashContent">
+          <div class="loading-inline"><span class="spinner"></span><span>Memuat data dashboard...</span></div>
+        </div>
+
+        <!-- LIVE RUNNING TEXT (KHUSUS MODE MONITOR TV) -->
+        <div id="tvTickerBar" class="tv-ticker-bar">
+          <div class="tv-ticker-badge"><span class="live-dot" style="background:#FFFFFF;"></span>INFO PRODUKSI</div>
+          <div class="tv-ticker-viewport">
+            <div id="tvTickerTrack" class="tv-ticker-track">Memuat informasi live produksi Kirana Sapta...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: INPUT OPH ==================== -->
+      <section id="page-input" class="app-page hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="inputFormTitle">Input Output Per Jam (OPH)</h1>
+            <p class="page-desc" id="inputFormSubtitle">Catat hasil produksi aktual (Kg), reject/rework (Kg), serta
+              downtime per slot jam.</p>
+          </div>
+          <button type="button" id="btnResetOphForm" class="btn btn-outline">
+            Reset / Baru
+          </button>
+        </div>
+
+        <div class="card">
+          <form id="ophForm" onsubmit="return false;">
+            <input type="hidden" id="ophIsEdit" value="0">
+
+            <div class="preview-meter">
+              <div>
+                <div
+                  style="font-size:11.5px; font-weight:600; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em;">
+                  Estimasi Capaian Jam Ini</div>
+                <div class="preview-meter-val tabular" id="previewCapaianPct">0.0%</div>
+              </div>
+              <div id="previewStatusBadge"><span class="badge badge-netral">Menunggu Input</span></div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="ophKode">Kode OPH (Otomatis)</label>
+                <input id="ophKode" class="form-control tabular" type="text" readonly placeholder="Menyiapkan kode...">
+                <div class="form-hint">Kode angka tengah: 1 = Pagi, 2 = Sore, 3 = Malam.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophTanggal">Tanggal Produksi <span class="req">*</span></label>
+                <input id="ophTanggal" class="form-control" type="date" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophReguShift">Regu Shift <span class="req">*</span></label>
+                <select id="ophReguShift" class="form-control" required>
+                  <option value="Shift A">Shift A</option>
+                  <option value="Shift B">Shift B</option>
+                  <option value="Shift C">Shift C</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+              <div class="form-group">
+                <label class="form-label" for="ophSlotJam">Slot Jam <span class="req">*</span></label>
+                <select id="ophSlotJam" class="form-control tabular" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophProduk">Produk / Grade <span class="req">*</span></label>
+                <select id="ophProduk" class="form-control" required></select>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0 16px;">
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="ophTargetKg">Target OPH (Kg — Tetap)</label>
+                <input id="ophTargetKg" class="form-control tabular" type="text" value="8.000" readonly>
+                <div class="form-hint">Target tetap 8.000 Kg per jam (tidak dapat diubah).</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophAktualKg">Output Aktual (Kg) <span class="req">*</span></label>
+                <input id="ophAktualKg" class="form-control tabular" type="number" step="0.01" min="0"
+                  placeholder="Contoh: 7850" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophRejectKg">Reject / Rework (Kg)</label>
+                <input id="ophRejectKg" class="form-control tabular" type="number" step="0.01" min="0" value="0">
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0 16px;">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="ophDowntimeMenit">Durasi Downtime (Menit, maks 60)</label>
+                <input id="ophDowntimeMenit" class="form-control tabular" type="number" step="1" min="0" max="60"
+                  value="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ophKategoriDowntime">Kategori Downtime</label>
+                <select id="ophKategoriDowntime" class="form-control"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ophKeterangan">Keterangan / Catatan Kendala <span id="ketReqMark"
+                  class="req hidden">*</span></label>
+              <textarea id="ophKeterangan" class="form-control"
+                placeholder="Tuliskan detail kendala mesin/proses atau catatan operasional..."></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px; flex-wrap:wrap;">
+              <button type="button" id="btnDeleteEditOph" class="btn btn-danger hidden">Hapus Data OPH</button>
+              <button type="button" id="btnCancelEditOph" class="btn btn-outline hidden">Batal Edit</button>
+              <button type="submit" id="btnSaveOph" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                <span id="btnSaveOphLabel">Simpan Data OPH</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: RIWAYAT & LAPORAN ==================== -->
+      <section id="page-history" class="app-page hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Riwayat & Laporan OPH</h1>
+            <p class="page-desc">Cari, saring data produksi, lalu ekspor ke Excel (CSV) atau cetak PDF.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnExportCsv" class="btn btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export Excel (CSV)</span>
+            </button>
+            <button type="button" id="btnPrintPdf" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="form-group">
+            <label class="form-label" for="histSearch">Cari Kata Kunci</label>
+            <input id="histSearch" class="form-control" type="text" placeholder="Kode, produk, kendala, operator...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="histDateFrom">Dari Tanggal</label>
+            <input id="histDateFrom" class="form-control" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="histDateTo">Sampai Tanggal</label>
+            <input id="histDateTo" class="form-control" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="histShift">Shift</label>
+            <select id="histShift" class="form-control">
+              <option value="Semua">Semua Shift</option>
+              <option value="1">1 - Shift Pagi (08:00-16:00)</option>
+              <option value="2">2 - Shift Sore (16:00-24:00)</option>
+              <option value="3">3 - Shift Malam (24:00-08:00)</option>
+              <option value="Shift A">Regu Shift A</option>
+              <option value="Shift B">Regu Shift B</option>
+              <option value="Shift C">Regu Shift C</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="histLine">Line</label>
+            <select id="histLine" class="form-control">
+              <option value="Semua">Semua Line</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="histStatus">Status Capaian</label>
+            <select id="histStatus" class="form-control">
+              <option value="Semua">Semua Status</option>
+              <option value="Hijau">Hijau (&ge; 100%)</option>
+              <option value="Kuning">Kuning (85-99.9%)</option>
+              <option value="Merah">Merah (&lt; 85%)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="button" id="btnSearchHistory" class="btn btn-accent" style="width:100%; height:36px;">
+              Cari Data
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="historyTableContainer">
+            <div class="loading-inline"><span class="spinner"></span><span>Memuat riwayat produksi...</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: MASTER DATA (ADMIN ONLY) ==================== -->
+      <section id="page-master" class="app-page hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Master Data Produksi</h1>
+            <p class="page-desc">Kelola Produk/Grade, Kategori Downtime, dan Akun Pengguna (Tambah, Edit &amp; Hapus).</p>
+          </div>
+          <button type="button" id="btnAddMasterItem" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span id="btnAddMasterLabel">Tambah Produk</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="subtabs" id="masterSubtabs">
+            <button type="button" class="subtab-btn active" data-subtab="produk">Produk / Grade</button>
+            <button type="button" class="subtab-btn" data-subtab="downtime">Kategori Downtime</button>
+            <button type="button" class="subtab-btn" data-subtab="users">Pengguna</button>
+          </div>
+          <div id="masterTableContainer">
+            <div class="loading-inline"><span class="spinner"></span><span>Memuat master data...</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: KONTROL TV JARAK JAUH (ADMIN ONLY) ==================== -->
+      <section id="page-tvcontrol" class="app-page hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Kontrol Monitor TV Jarak Jauh</h1>
+            <p class="page-desc">Atur tampilan layar TV pabrik secara real-time (~0 detik via Firebase) langsung dari HP atau Laptop.</p>
+          </div>
+          <div id="tvConnStatusBadge"><span class="badge badge-netral">Memuat status...</span></div>
+        </div>
+
+        <div class="form-grid-2" style="align-items:start;">
+          <!-- KARTU REMOTE CONTROL TV -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Remote Control Layar TV</div>
+                <div class="card-subtitle">Perubahan langsung terkirim ke seluruh monitor TV yang membuka Link TV.</div>
+              </div>
+            </div>
+            <form id="tvControlForm" onsubmit="return false;">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="tvCtrlTanggalMode">Mode Tanggal TV</label>
+                  <select id="tvCtrlTanggalMode" class="form-control">
+                    <option value="today">Otomatis Hari Ini</option>
+                    <option value="custom">Pilih Tanggal Tertentu</option>
+                  </select>
+                </div>
+                <div class="form-group" id="tvCtrlCustomDateWrap">
+                  <label class="form-label" for="tvCtrlTanggalCustom">Tanggal Custom</label>
+                  <input id="tvCtrlTanggalCustom" class="form-control" type="date">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="tvCtrlShift">Filter Shift di TV</label>
+                  <select id="tvCtrlShift" class="form-control">
+                    <option value="auto" selected>Otomatis (Reset Tiap Ganti Shift)</option>
+                    <option value="Semua">Semua Shift</option>
+                    <option value="1">1 - Shift Pagi (08:00-16:00)</option>
+                    <option value="2">2 - Shift Sore (16:00-24:00)</option>
+                    <option value="3">3 - Shift Malam (24:00-08:00)</option>
+                    <option value="Shift A">Regu Shift A</option>
+                    <option value="Shift B">Regu Shift B</option>
+                    <option value="Shift C">Regu Shift C</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="tvCtrlTema">Tema Layar TV</label>
+                  <select id="tvCtrlTema" class="form-control">
+                    <option value="light">Terang (Hospital Clean)</option>
+                    <option value="dark">Gelap (Control Room 24 Jam)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="tvCtrlPengumuman">Pesan Pengumuman Running Text (Opsional)</label>
+                <textarea id="tvCtrlPengumuman" class="form-control" placeholder="Contoh: BRIEFING PRODUKSI PUKUL 14:00 DI RUANG MEETING. Kosongkan jika hanya ingin menampilkan info OPH otomatis."></textarea>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+                <button type="submit" id="btnSendTvControl" class="btn btn-primary" style="flex:1;">
+                  Kirim ke TV Sekarang
+                </button>
+                <button type="button" id="btnForceRefreshTv" class="btn btn-outline">
+                  Paksa Refresh TV
+                </button>
+              </div>
+              <div class="form-hint" id="tvLastUpdateHint" style="margin-top:8px;">Terakhir diperbarui: -</div>
+            </form>
+          </div>
+
+          <!-- KARTU LINK KHUSUS TV & KONEKSI FIREBASE REALTIME -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Link Khusus TV &amp; Koneksi Real-Time (~0 Detik)</div>
+                <div class="card-subtitle">Buka Link TV di browser Smart TV / Mini PC agar otomatis tampil penuh tanpa login.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tvShareUrl">Link Khusus Layar Monitor TV (Read-Only)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="tvShareUrl" class="form-control tabular" type="text" readonly placeholder="Menyiapkan link...">
+                <button type="button" id="btnCopyTvUrl" class="btn btn-accent" style="flex-shrink:0;">Salin Link</button>
+              </div>
+              <div class="form-hint">Bagikan/buka link ini di TV ruang produksi. Layar TV tidak dapat mengedit atau menghapus data.</div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+
+            <form id="tvConnForm" onsubmit="return false;">
+              <div class="form-group">
+                <label class="form-label" for="tvAccessKeyInput">Kunci Akses TV (min. 4 karakter)</label>
+                <input id="tvAccessKeyInput" class="form-control tabular" type="text" placeholder="Contoh: KIRANASAPTA" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tvFirebaseUrlInput">URL Firebase Realtime Database (untuk Sinyal ~0 Detik)</label>
+                <input id="tvFirebaseUrlInput" class="form-control" type="url" placeholder="https://projek-anda-default-rtdb.asia-southeast1.firebasedatabase.app">
+                <div class="form-hint">Kosongkan jika ingin memakai sinkronisasi standar 30 detik tanpa Firebase.</div>
+              </div>
+              <button type="submit" id="btnSaveTvConn" class="btn btn-primary btn-block">
+                Simpan &amp; Tes Koneksi Real-Time
+              </button>
+            </form>
+
+            <div style="margin-top:14px; padding:12px; border-radius:var(--radius-sm); background:var(--bg-subtle); border:1px solid var(--border); font-size:12px; color:var(--ink-secondary); line-height:1.55;">
+              <strong style="color:var(--ink-primary);">Cara cepat dapat URL Firebase Gratis (2 Menit):</strong><br>
+              1. Buka <strong>console.firebase.google.com</strong> &rarr; buat proyek baru.<br>
+              2. Pilih <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> (lokasi Singapore, <em>Test Mode</em>).<br>
+              3. Salin URL database di bagian atas lalu tempel di kolom di atas &amp; klik <strong>Simpan &amp; Tes Koneksi</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV + OVERFLOW "LAINNYA" -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+      <button type="button" class="mnav-btn active" data-nav="dashboard">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="input">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8v8"></path>
+          <path d="M8 12h8"></path>
+        </svg>
+        <span>Input OPH</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="history">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <path d="M14 2v6h6"></path>
+          <path d="M16 13H8"></path>
+          <path d="M16 17H8"></path>
+        </svg>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" class="mnav-btn" id="btnOpenMobileDrawer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ROOTS FOR CUSTOM MODALS, DRAWER, TOASTS & PRINT -->
+  <div id="drawerRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="toastStack" class="toast-stack"></div>
+  <div id="printArea"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+       * STATE & CLIENT-SIDE IN-MEMORY CACHE
+       * ====================================================================== */
+      var STORAGE_TOKEN_KEY = 'ks_oph_token_v1';
+      var STORAGE_USER_KEY = 'ks_oph_saved_user_v1';
+      var STORAGE_USER_LIST_KEY = 'ks_oph_saved_users_v1';
+      var FIXED_TARGET_OPH_KG = 8000;
+      var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzE8BEEbQfoqYIEFORYX6bP8pjEkqOVxiEuKxmLmT5ATuW849cRDO8D-Op-mV4D4Er4xA/exec';
+
+      var APP = {
+        token: '',
+        user: null,
+        today: '',
+        shiftSlots: {
+          '1': ['08:00-09:00', '09:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-13:00', '13:00-14:00', '14:00-15:00', '15:00-16:00'],
+          '2': ['16:00-17:00', '17:00-18:00', '18:00-19:00', '19:00-20:00', '20:00-21:00', '21:00-22:00', '22:00-23:00', '23:00-24:00'],
+          '3': ['00:00-01:00', '01:00-02:00', '02:00-03:00', '03:00-04:00', '04:00-05:00', '05:00-06:00', '06:00-07:00', '07:00-08:00']
+        },
+        masters: { lines: [], produk: [], downtime: [] },
+        activePage: 'dashboard',
+        activeMasterTab: 'produk',
+        historyPage: 1,
+        historyLimit: 15,
+        recordMap: {}
+      };
+      var CACHE = {
+        dashboard: {},
+        history: {},
+        mastersAll: null
+      };
+
+      var TV_STATE = {
+        active: false,
+        dark: false,
+        refreshSec: 60,
+        clockInterval: null,
+        refreshInterval: null,
+        isStandalone: false,
+        tvKey: '',
+        firebaseUrl: '',
+        eventSource: null,
+        lastRemoteState: null,
+        pengumuman: '',
+        lastDashData: null
+      };
+
+      /* ======================================================================
+       * DUAL-MODE SERVER RUNNER (GAS NATIVE + GITHUB PAGES JSON API)
+       * ====================================================================== */
+      function isGasAvailable() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      }
+
+      function isRemoteApiAvailable() {
+        return Boolean(GAS_API_URL) && typeof fetch === 'function';
+      }
+
+      function isBackendAvailable() {
+        return isGasAvailable() || isRemoteApiAvailable();
+      }
+
+      function runServer(fnName, args, onSuccess, onError, btnEl, loadingLabel) {
+        var origHtml = '';
+        if (btnEl) {
+          origHtml = btnEl.innerHTML;
+          btnEl.disabled = true;
+          btnEl.innerHTML = '<span class="spinner"></span><span>' + escapeHtml(loadingLabel || 'Memproses...') + '</span>';
+        }
+
+        function restoreBtn() {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.innerHTML = origHtml;
+          }
+        }
+
+        function handleSuccess(res) {
+          restoreBtn();
+          if (res && res.authError) {
+            handleForceLogout(res.message || 'Sesi berakhir. Silakan login kembali.');
+            return;
+          }
+          if (onSuccess) onSuccess(res);
+        }
+
+        function handleFailure(err) {
+          restoreBtn();
+          var errMsg = (err && err.message) ? err.message : 'Terjadi gangguan koneksi ke server.';
+          showToast(errMsg, 'error');
+          if (onError) onError(err);
+        }
+
+        if (isGasAvailable()) {
+          try {
+            var runner = google.script.run
+              .withSuccessHandler(handleSuccess)
+              .withFailureHandler(handleFailure);
+            runner[fnName].apply(runner, args || []);
+          } catch (ex) {
+            handleFailure(ex);
+          }
+          return;
+        }
+
+        if (isRemoteApiAvailable()) {
+          fetch(GAS_API_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: fnName, args: args || [] })
+          })
+            .then(function (resp) {
+              if (!resp.ok) throw new Error('Server mengembalikan HTTP ' + resp.status);
+              return resp.text();
+            })
+            .then(function (txt) {
+              var parsed;
+              try {
+                parsed = JSON.parse(txt);
+              } catch (pe) {
+                throw new Error('Respons server tidak valid. Pastikan deployment Apps Script terbaru sudah aktif.');
+              }
+              handleSuccess(parsed);
+            })
+            .catch(function (err) {
+              handleFailure(err);
+            });
+          return;
+        }
+
+        restoreBtn();
+        var msg = 'Mode Pratinjau Offline: Browser tidak mendukung koneksi ke server Google Apps Script.';
+        showToast(msg, 'warning');
+        if (onError) onError(new Error(msg));
+      }
+
+      /* ======================================================================
+       * UTILITIES & FORMATTERS
+       * ====================================================================== */
+      function byId(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtNum(val, decimals) {
+        var n = Number(val);
+        if (isNaN(n)) n = 0;
+        var opts = typeof decimals === 'number'
+          ? { minimumFractionDigits: decimals, maximumFractionDigits: decimals }
+          : { maximumFractionDigits: 2 };
+        return n.toLocaleString('id-ID', opts);
+      }
+
+      function renderStatusBadge(status) {
+        var s = String(status || 'Netral');
+        var cls = 'badge-netral';
+        var label = s;
+        if (s === 'Hijau') { cls = 'badge-hijau'; label = 'Tercapai'; }
+        else if (s === 'Kuning') { cls = 'badge-kuning'; label = 'Waspada'; }
+        else if (s === 'Merah') { cls = 'badge-merah'; label = 'Di Bawah Target'; }
+        return '<span class="badge ' + cls + '"><span class="badge-dot"></span>' + escapeHtml(label) + '</span>';
+      }
+
+      function showToast(message, type) {
+        var stack = byId('toastStack');
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || '');
+        el.innerHTML = '<span>' + escapeHtml(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+
+      function closeModal() { byId('modalRoot').innerHTML = ''; }
+      function closeDrawer() { byId('drawerRoot').innerHTML = ''; }
+
+      function showConfirmModal(title, message, confirmLabel, onConfirm) {
+        var root = byId('modalRoot');
+        root.innerHTML = ''
+          + '<div class="modal-backdrop" id="confirmBackdrop">'
+          + '  <div class="modal-card" style="max-width:410px;">'
+          + '    <div class="modal-head"><div class="modal-title">' + escapeHtml(title) + '</div></div>'
+          + '    <p style="font-size:13.5px; color:var(--ink-secondary); line-height:1.55;">' + escapeHtml(message) + '</p>'
+          + '    <div class="modal-footer">'
+          + '      <button type="button" class="btn btn-outline" id="btnModalCancel">Batal</button>'
+          + '      <button type="button" class="btn btn-danger" id="btnModalConfirm">' + escapeHtml(confirmLabel || 'Ya, Lanjutkan') + '</button>'
+          + '    </div>'
+          + '  </div>'
+          + '</div>';
+
+        byId('btnModalCancel').addEventListener('click', closeModal);
+        byId('confirmBackdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'confirmBackdrop') closeModal();
+        });
+        byId('btnModalConfirm').addEventListener('click', function () {
+          var btn = byId('btnModalConfirm');
+          onConfirm(btn);
+        });
+      }
+
+      function invalidateOperationalCache() {
+        CACHE.dashboard = {};
+        CACHE.history = {};
+      }
+
+      function clearAllCache() {
+        CACHE.dashboard = {};
+        CACHE.history = {};
+        CACHE.mastersAll = null;
+      }
+
+      /* ======================================================================
+       * INITIALIZATION & AUTHENTICATION
+       * ====================================================================== */
+      function setupBrandFavicon() {
+        try {
+          var bm = document.querySelector('.brand-mark');
+          if (!bm || !window.getComputedStyle) return;
+          var bg = window.getComputedStyle(bm).backgroundImage || '';
+          var m = bg.match(/url\(["']?(data:image\/[^"')]+)["']?\)/i);
+          if (!m || !m[1]) return;
+          var link = document.querySelector('link[rel="icon"]');
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            link.type = 'image/png';
+            document.head.appendChild(link);
+          }
+          link.href = m[1];
+        } catch (e) { }
+      }
+
+      function parseTvBootMeta() {
+        var meta = byId('tvBootMeta');
+        var raw = meta ? String(meta.getAttribute('data-boot') || '').trim() : '';
+        if (raw && raw !== '__TV_BOOT_JSON__') {
+          try {
+            return JSON.parse(raw);
+          } catch (e) { }
+        }
+        // Mode GitHub Pages / Static Host: baca langsung parameter ?mode=tv&key=... dari URL
+        try {
+          if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
+            var sp = new URLSearchParams(window.location.search);
+            var mode = String(sp.get('mode') || '').trim().toLowerCase();
+            var key = String(sp.get('key') || '').trim();
+            if (mode === 'tv') {
+              if (key) {
+                return { isTvLink: true, authorized: true, tvKey: key };
+              }
+              return {
+                isTvLink: true,
+                authorized: false,
+                message: 'Parameter kunci akses Monitor TV belum diisi.'
+              };
+            }
+          }
+        } catch (e2) { }
+        return { isTvLink: false, authorized: false };
+      }
+
+      function initApp() {
+        setupBrandFavicon();
+        if (!isBackendAvailable()) {
+          byId('previewNotice').classList.remove('hidden');
+        }
+        bindStaticEvents();
+
+        var tvBoot = parseTvBootMeta();
+        if (tvBoot && tvBoot.isTvLink) {
+          if (tvBoot.authorized && tvBoot.tvKey) {
+            startStandaloneTvMode(tvBoot.tvKey);
+            return;
+          } else {
+            showLoginView();
+            var notice = byId('previewNotice');
+            if (notice) {
+              notice.innerHTML = '<strong>Akses Monitor TV Ditolak:</strong> ' + escapeHtml(tvBoot.message || 'Kunci akses TV tidak valid.');
+              notice.classList.remove('hidden');
+            }
+            return;
+          }
+        }
+
+        var savedToken = getSavedToken();
+
+        if (savedToken && isBackendAvailable()) {
+          runServer('verifySession', [savedToken], function (res) {
+            if (res && res.ok) {
+              APP.token = savedToken;
+              enterApp(res);
+            } else {
+              clearAuthToken();
+              showLoginView();
+            }
+          }, function () {
+            showLoginView();
+          });
+        } else {
+          showLoginView();
+        }
+      }
+
+      function getSavedToken() {
+        try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e0) { }
+        try { return sessionStorage.getItem(STORAGE_TOKEN_KEY) || ''; } catch (e) { }
+        return '';
+      }
+
+      function saveAuthToken(token) {
+        try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e0) { }
+        try { sessionStorage.setItem(STORAGE_TOKEN_KEY, token); } catch (e) { }
+      }
+
+      function clearAuthToken() {
+        try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e) { }
+        try { sessionStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e2) { }
+      }
+
+      function saveRememberedUsername(username) {
+        var clean = String(username || '').trim();
+        if (!clean) return;
+        try {
+          localStorage.setItem(STORAGE_USER_KEY, clean);
+          var rawList = localStorage.getItem(STORAGE_USER_LIST_KEY);
+          var list = rawList ? JSON.parse(rawList) : [];
+          if (!Array.isArray(list)) list = [];
+          list = list.filter(function (x) { return String(x).toLowerCase() !== clean.toLowerCase(); });
+          list.unshift(clean);
+          if (list.length > 8) list = list.slice(0, 8);
+          localStorage.setItem(STORAGE_USER_LIST_KEY, JSON.stringify(list));
+        } catch (e) { }
+      }
+
+      function restoreSavedUsername() {
+        var inp = byId('loginUsername');
+        var dl = byId('savedUserList');
+        try {
+          var savedUser = localStorage.getItem(STORAGE_USER_KEY) || '';
+          if (inp && !inp.value && savedUser) {
+            inp.value = savedUser;
+          }
+          if (dl) {
+            var rawList = localStorage.getItem(STORAGE_USER_LIST_KEY);
+            var list = rawList ? JSON.parse(rawList) : [];
+            if (!Array.isArray(list)) list = [];
+            if (savedUser && list.indexOf(savedUser) === -1) list.unshift(savedUser);
+            var opts = '';
+            for (var i = 0; i < list.length; i++) {
+              opts += '<option value="' + escapeHtml(list[i]) + '"></option>';
+            }
+            dl.innerHTML = opts;
+          }
+        } catch (e) { }
+      }
+
+      function showLoginView() {
+        byId('appShell').classList.add('hidden');
+        byId('loginView').classList.remove('hidden');
+        restoreSavedUsername();
+      }
+
+      function enterApp(bootData) {
+        APP.user = bootData.user;
+        APP.today = bootData.today;
+        if (bootData.shiftSlots) APP.shiftSlots = bootData.shiftSlots;
+        if (bootData.masters) APP.masters = bootData.masters;
+
+        byId('loginView').classList.add('hidden');
+        byId('appShell').classList.remove('hidden');
+
+        // User chip & role visibility
+        byId('topUserName').textContent = APP.user.namaLengkap;
+        var roleEl = byId('topUserRole');
+        roleEl.textContent = APP.user.peran;
+        roleEl.className = 'role-pill' + (APP.user.peran === 'Admin' ? ' admin' : '');
+
+        var adminEls = document.querySelectorAll('.admin-only');
+        for (var i = 0; i < adminEls.length; i++) {
+          if (APP.user.peran === 'Admin') adminEls[i].classList.remove('hidden');
+          else adminEls[i].classList.add('hidden');
+        }
+
+        // Default tanggal filter
+        byId('dashDate').value = APP.today;
+        byId('ophTanggal').value = APP.today;
+        byId('histDateFrom').value = APP.today;
+        byId('histDateTo').value = APP.today;
+
+        populateMasterDropdowns();
+        syncInputShiftToNow();
+        byId('ophTargetKg').value = fmtNum(FIXED_TARGET_OPH_KG);
+        navigateTo('dashboard');
+      }
+
+      function handleForceLogout(msg) {
+        APP.token = '';
+        APP.user = null;
+        clearAllCache();
+        clearAuthToken();
+        closeModal();
+        closeDrawer();
+        showLoginView();
+        if (msg) showToast(msg, 'warning');
+      }
+
+      function doLogout() {
+        var tok = APP.token;
+        handleForceLogout('Anda telah keluar dari sistem.');
+        if (tok && isBackendAvailable()) {
+          runServer('logoutUser', [tok], null, null);
+        }
+      }
+
+      /* ======================================================================
+       * NAVIGATION (INSTAN DENGAN CACHE MEMORI)
+       * ====================================================================== */
+      function navigateTo(pageName) {
+        if ((pageName === 'master' || pageName === 'tvcontrol') && (!APP.user || APP.user.peran !== 'Admin')) {
+          showToast('Menu ini khusus untuk Admin / Supervisor.', 'warning');
+          return;
+        }
+        APP.activePage = pageName;
+
+        var pages = document.querySelectorAll('.app-page');
+        for (var i = 0; i < pages.length; i++) {
+          pages[i].classList.add('hidden');
+        }
+        var target = byId('page-' + pageName);
+        if (target) target.classList.remove('hidden');
+
+        // Sinkron tombol aktif desktop & mobile
+        var navBtns = document.querySelectorAll('[data-nav]');
+        for (var j = 0; j < navBtns.length; j++) {
+          if (navBtns[j].getAttribute('data-nav') === pageName) {
+            navBtns[j].classList.add('active');
+          } else {
+            navBtns[j].classList.remove('active');
+          }
+        }
+
+        window.scrollTo(0, 0);
+
+        if (pageName === 'dashboard') {
+          loadDashboard(false);
+        } else if (pageName === 'input') {
+          if (byId('ophIsEdit').value !== '1') {
+            syncInputShiftToNow();
+            fetchRecommendedOphCode();
+          }
+          updatePreviewMeter();
+        } else if (pageName === 'history') {
+          loadHistory(false);
+        } else if (pageName === 'master') {
+          loadMasterData(false);
+        } else if (pageName === 'tvcontrol') {
+          loadTvControlPage();
+        }
+      }
+
+      /* ======================================================================
+       * MASTER DROPDOWNS & FORM AUTO-CALCULATION
+       * ====================================================================== */
+      function populateMasterDropdowns() {
+        var lines = APP.masters.lines || [];
+        var produk = APP.masters.produk || [];
+        var downtime = APP.masters.downtime || [];
+
+        // Filter Line di History (opsional)
+        var histLine = byId('histLine');
+        if (histLine) {
+          var prevHist = histLine.value || 'Semua';
+          var lineFilterHtml = '<option value="Semua">Semua Line</option>';
+          for (var i = 0; i < lines.length; i++) {
+            var l = lines[i];
+            lineFilterHtml += '<option value="' + escapeHtml(l.kodeLine) + '">' + escapeHtml(l.namaLine) + '</option>';
+          }
+          histLine.innerHTML = lineFilterHtml;
+          histLine.value = prevHist;
+        }
+
+        // Produk / Grade
+        var ophProduk = byId('ophProduk');
+        var prevProd = ophProduk.value;
+        var prodHtml = '';
+        for (var p = 0; p < produk.length; p++) {
+          var pr = produk[p];
+          prodHtml += '<option value="' + escapeHtml(pr.kodeProduk) + '">' + escapeHtml(pr.namaProduk) + '</option>';
+        }
+        ophProduk.innerHTML = prodHtml || '<option value="">Belum ada Master Produk</option>';
+        if (prevProd && ophProduk.querySelector('option[value="' + prevProd + '"]')) {
+          ophProduk.value = prevProd;
+        }
+
+        // Kategori Downtime
+        var ophDt = byId('ophKategoriDowntime');
+        var prevDt = ophDt.value;
+        var dtHtml = '';
+        for (var d = 0; d < downtime.length; d++) {
+          dtHtml += '<option value="' + escapeHtml(downtime[d].kategori) + '">' + escapeHtml(downtime[d].kategori) + '</option>';
+        }
+        ophDt.innerHTML = dtHtml || '<option value="Tidak Ada">Tidak Ada</option>';
+        if (prevDt) ophDt.value = prevDt;
+      }
+
+      function populateSlotJamSelect(kodeWaktu, selectedSlot) {
+        var key = String(kodeWaktu || '1');
+        var slots = APP.shiftSlots[key] || APP.shiftSlots['1'];
+        var sel = byId('ophSlotJam');
+        var html = '';
+        for (var i = 0; i < slots.length; i++) {
+          html += '<option value="' + escapeHtml(slots[i]) + '">' + escapeHtml(slots[i]) + '</option>';
+        }
+        sel.innerHTML = html;
+        if (selectedSlot && slots.indexOf(selectedSlot) !== -1) {
+          sel.value = selectedSlot;
+        }
+      }
+
+      function formatShiftFilterLabel(val) {
+        if (val === '1') return '1 - Shift Pagi (08:00-16:00)';
+        if (val === '2') return '2 - Shift Sore (16:00-24:00)';
+        if (val === '3') return '3 - Shift Malam (24:00-08:00)';
+        return val || 'Semua';
+      }
+
+      function parseShiftFieldsFromRecord(rec) {
+        var s = String((rec && rec.shift) || '');
+        var regu = 'Shift A';
+        if (s.indexOf('Shift B') !== -1) regu = 'Shift B';
+        else if (s.indexOf('Shift C') !== -1) regu = 'Shift C';
+
+        var kodeWaktu = '1';
+        if (s.indexOf('2 ') === 0 || s.indexOf('2-') === 0 || s.indexOf('Sore') !== -1) {
+          kodeWaktu = '2';
+        } else if (s.indexOf('3 ') === 0 || s.indexOf('3-') === 0 || s.indexOf('Malam') !== -1) {
+          kodeWaktu = '3';
+        } else if (rec && rec.slotJam) {
+          if (APP.shiftSlots['2'] && APP.shiftSlots['2'].indexOf(rec.slotJam) !== -1) kodeWaktu = '2';
+          else if (APP.shiftSlots['3'] && APP.shiftSlots['3'].indexOf(rec.slotJam) !== -1) kodeWaktu = '3';
+        }
+        return { regu: regu, kodeWaktu: kodeWaktu };
+      }
+
+      function updatePreviewMeter() {
+        var targetKg = FIXED_TARGET_OPH_KG;
+        var aktualKg = parseFloat(byId('ophAktualKg').value) || 0;
+        var pct = targetKg > 0 ? Math.round((aktualKg / targetKg) * 1000) / 10 : 0;
+        var status = 'Netral';
+        if (targetKg > 0 && byId('ophAktualKg').value !== '') {
+          if (pct >= 100) status = 'Hijau';
+          else if (pct >= 85) status = 'Kuning';
+          else status = 'Merah';
+        }
+        byId('previewCapaianPct').textContent = fmtNum(pct, 1) + '%';
+        byId('previewStatusBadge').innerHTML = status === 'Netral'
+          ? '<span class="badge badge-netral">Menunggu Input</span>'
+          : renderStatusBadge(status);
+
+        var dtMin = parseFloat(byId('ophDowntimeMenit').value) || 0;
+        var mark = byId('ketReqMark');
+        if (dtMin > 0) mark.classList.remove('hidden');
+        else mark.classList.add('hidden');
+      }
+
+      function fetchRecommendedOphCode() {
+        var tgl = byId('ophTanggal').value || APP.today;
+        var kodeWaktu = byId('ophKodeWaktu').value || '1';
+        byId('ophKode').value = 'Menyiapkan...';
+        runServer('getNextOphCode', [APP.token, tgl, kodeWaktu], function (res) {
+          if (res && res.ok && byId('ophIsEdit').value !== '1') {
+            byId('ophKode').value = res.kodeOPH;
+          }
+        });
+      }
+
+      function getCurrentWibHour() {
+        return (new Date().getUTCHours() + 7) % 24;
+      }
+
+      function getShiftWaktuLabel(code) {
+        var c = String(code || '1');
+        if (c === '2') return '2 - Shift Sore (16:00 - 24:00)';
+        if (c === '3') return '3 - Shift Malam (24:00 - 08:00)';
+        return '1 - Shift Pagi (08:00 - 16:00)';
+      }
+
+      function getCurrentClientShiftCode() {
+        var h = new Date().getHours();
+        var h = getCurrentWibHour();
+        if (h >= 8 && h < 16) return '1';
+        if (h >= 16) return '2';
+        return '3';
+      }
+      function getCurrentClientSlotJam(shiftCode) {
+        var h = new Date().getHours();
+        var h = getCurrentWibHour();
+        var nextH = h === 23 ? 24 : (h + 1);
+        var pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
+        var expected = pad2(h) + ':00-' + pad2(nextH) + ':00';
+        var slots = APP.shiftSlots[shiftCode] || [];
+        return slots.length > 0 ? slots[0] : '';
+      }
+
+      function setOphShiftDisplay(shiftCode, selectedSlot) {
+        var code = String(shiftCode || '1');
+        if (byId('ophKodeWaktu')) byId('ophKodeWaktu').value = code;
+        if (byId('ophKodeWaktuLabel')) byId('ophKodeWaktuLabel').value = getShiftWaktuLabel(code);
+        populateSlotJamSelect(code, selectedSlot);
+      }
+
+      function syncInputShiftToNow() {
+        var activeShiftCode = getCurrentClientShiftCode();
+        setOphShiftDisplay(activeShiftCode, getCurrentClientSlotJam(activeShiftCode));
+      }
+
+      function resetOphForm() {
+        byId('ophIsEdit').value = '0';
+        byId('inputFormTitle').textContent = 'Input Output Per Jam (OPH)';
+        byId('inputFormSubtitle').textContent = 'Catat hasil produksi aktual (Kg), reject/rework (Kg), serta downtime per slot jam.';
+        byId('btnSaveOphLabel').textContent = 'Simpan Data OPH';
+        byId('btnCancelEditOph').classList.add('hidden');
+        byId('btnDeleteEditOph').classList.add('hidden');
+
+        byId('ophTanggal').value = APP.today;
+        byId('ophReguShift').value = 'Shift A';
+        syncInputShiftToNow();
+        if (APP.masters.produk && APP.masters.produk.length > 0) {
+          byId('ophProduk').value = APP.masters.produk[0].kodeProduk;
+        }
+
+        byId('ophTargetKg').value = fmtNum(FIXED_TARGET_OPH_KG);
+        byId('ophAktualKg').value = '';
+        byId('ophRejectKg').value = '0';
+        byId('ophDowntimeMenit').value = '0';
+        byId('ophKategoriDowntime').value = 'Tidak Ada';
+        byId('ophKeterangan').value = '';
+
+        updatePreviewMeter();
+        fetchRecommendedOphCode();
+      }
+
+      function openEditOphForm(rec) {
+        byId('ophIsEdit').value = '1';
+        byId('inputFormTitle').textContent = 'Edit Data OPH — ' + rec.kodeOPH;
+        byId('inputFormSubtitle').textContent = 'Perbarui angka output (Kg), reject (Kg), atau catatan kendala untuk slot jam ini.';
+        byId('btnSaveOphLabel').textContent = 'Simpan Perubahan';
+        byId('btnCancelEditOph').classList.remove('hidden');
+        byId('btnDeleteEditOph').classList.remove('hidden');
+
+        var parsedShift = parseShiftFieldsFromRecord(rec);
+        byId('ophKode').value = rec.kodeOPH;
+        byId('ophTanggal').value = rec.tanggal;
+        byId('ophReguShift').value = parsedShift.regu;
+        setOphShiftDisplay(parsedShift.kodeWaktu, rec.slotJam);
+        byId('ophProduk').value = rec.kodeProduk;
+
+        byId('ophTargetKg').value = fmtNum(FIXED_TARGET_OPH_KG);
+        byId('ophAktualKg').value = rec.aktualKg;
+        byId('ophRejectKg').value = rec.rejectKg;
+        byId('ophDowntimeMenit').value = rec.downtimeMenit;
+        byId('ophKategoriDowntime').value = rec.kategoriDowntime || 'Tidak Ada';
+        byId('ophKeterangan').value = rec.keteranganKendala || '';
+
+        navigateTo('input');
+        updatePreviewMeter();
+      }
+
+      /* ======================================================================
+       * DASHBOARD MODULE (CACHED + SVG TREND CHART + TOP DOWNTIME)
+       * ====================================================================== */
+      function getDashFilter() {
+        return {
+          tanggal: String(byId('dashDate').value || APP.today),
+          shift: String(byId('dashShift').value || 'Semua'),
+          kodeLine: 'Semua'
+        };
+      }
+
+      function loadDashboard(forceRefresh) {
+        var f = getDashFilter();
+        var cacheKey = f.tanggal + '|' + f.shift + '|' + f.kodeLine;
+
+        if (!forceRefresh && CACHE.dashboard[cacheKey]) {
+          renderDashboard(CACHE.dashboard[cacheKey]);
+          return;
+        }
+
+        byId('dashContent').innerHTML = '<div class="loading-inline"><span class="spinner"></span><span>Memuat data dashboard...</span></div>';
+
+        runServer('getDashboardData', [APP.token, f], function (res) {
+          if (!res || !res.ok) {
+            byId('dashContent').innerHTML = '<div class="card empty-state">' + escapeHtml(res ? res.message : 'Gagal memuat dashboard.') + '</div>';
+            return;
+          }
+          CACHE.dashboard[cacheKey] = res;
+          indexRecords(res.records || []);
+          renderDashboard(res);
+        }, function () {
+          byId('dashContent').innerHTML = '<div class="card empty-state">Gagal terhubung ke server. Klik Refresh untuk mencoba lagi.</div>';
+        });
+      }
+
+      function indexRecords(list) {
+        for (var i = 0; i < list.length; i++) {
+          APP.recordMap[list[i].kodeOPH] = list[i];
+        }
+      }
+
+      function renderDashboard(data) {
+        var k = data.kpi;
+        var trend = data.hourlyTrend || [];
+        var topDt = data.topDowntime || [];
+        var recs = data.records || [];
+
+        var pctColor = 'var(--ink-primary)';
+        var accentCls = 'accent-navy';
+        var progColor = 'var(--navy)';
+        if (k.statusCapaian === 'Hijau') {
+          pctColor = 'var(--green-text)';
+          accentCls = 'accent-hijau';
+          progColor = 'var(--green)';
+        } else if (k.statusCapaian === 'Kuning') {
+          pctColor = 'var(--amber-text)';
+          accentCls = 'accent-kuning';
+          progColor = 'var(--amber)';
+        } else if (k.statusCapaian === 'Merah') {
+          pctColor = 'var(--red-text)';
+          accentCls = 'accent-merah';
+          progColor = 'var(--red)';
+        }
+        var progWidth = Math.min(100, Math.max(0, Number(k.persenCapaian) || 0));
+
+        var html = '';
+
+        // 1. KPI Grid (2 kolom HP, 4 kolom Desktop — beranimasi & count-up)
+        html += '<div class="kpi-grid">';
+        html += ''
+          + '<div class="kpi-card accent-navy anim-up anim-d1">'
+          + '  <div class="kpi-top"><span class="kpi-label">Total Output</span><span class="kpi-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></span></div>'
+          + '  <div class="kpi-value tabular"><span class="count-up" data-val="' + escapeHtml(k.totalAktualKg) + '" data-dec="0">' + fmtNum(k.totalAktualKg) + '</span> <span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Kg</span></div>'
+          + '  <div class="kpi-sub tabular">Target ' + fmtNum(k.totalTargetKg) + ' Kg</div>'
+          + '</div>';
+
+        html += ''
+          + '<div class="kpi-card ' + accentCls + ' anim-up anim-d2">'
+          + '  <div class="kpi-top"><span class="kpi-label">Capaian Target</span><span class="kpi-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span></div>'
+          + '  <div class="kpi-value tabular" style="color:' + pctColor + ';"><span class="count-up" data-val="' + escapeHtml(k.persenCapaian) + '" data-dec="1">' + fmtNum(k.persenCapaian, 1) + '</span>%</div>'
+          + '  <div class="kpi-progress"><div class="kpi-progress-fill" style="width:' + progWidth + '%; background:' + progColor + ';"></div></div>'
+          + '  <div class="kpi-sub">' + renderStatusBadge(k.statusCapaian) + ' <span class="tabular" style="margin-left:4px;">(' + k.totalSlotTerisi + ' slot)</span></div>'
+          + '</div>';
+
+        html += ''
+          + '<div class="kpi-card accent-navy anim-up anim-d3">'
+          + '  <div class="kpi-top"><span class="kpi-label">Reject / Rework</span><span class="kpi-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span></div>'
+          + '  <div class="kpi-value tabular"><span class="count-up" data-val="' + escapeHtml(k.totalRejectKg) + '" data-dec="0">' + fmtNum(k.totalRejectKg) + '</span> <span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Kg</span></div>'
+          + '  <div class="kpi-sub">Total reject / rework</div>'
+          + '</div>';
+
+        html += ''
+          + '<div class="kpi-card accent-navy anim-up anim-d4">'
+          + '  <div class="kpi-top"><span class="kpi-label">Total Downtime</span><span class="kpi-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span></div>'
+          + '  <div class="kpi-value tabular"><span class="count-up" data-val="' + escapeHtml(k.totalDowntimeMenit) + '" data-dec="0">' + fmtNum(k.totalDowntimeMenit) + '</span> <span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Mnt</span></div>'
+          + '  <div class="kpi-sub tabular">Hijau: ' + k.countHijau + ' · Kuning: ' + k.countKuning + ' · Merah: ' + k.countMerah + '</div>'
+          + '</div>';
+        html += '</div>';
+
+        // 2. Cockpit 1 Layar: Grafik Batang OPH (Kiri) + Papan Kartu Capaian Per Jam (Kanan)
+        html += '<div class="cockpit-grid">';
+        html += ''
+          + '<div class="card cockpit-card anim-up anim-d2">'
+          + '  <div class="card-head">'
+          + '    <div><div class="card-title">Tren Output Per Jam (Aktual vs Target 8.000 Kg)</div><div class="card-subtitle">Batang melewati garis putus-putus = Target tercapai</div></div>'
+          + '    <div class="chart-legend">'
+          + '      <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Tercapai (&ge;8.000 Kg)</span>'
+          + '      <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>Waspada (85-99%)</span>'
+          + '      <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Belum Tercapai (&lt;85%)</span>'
+          + '      <span class="legend-item"><span class="legend-target-line"></span>Target 8.000 Kg</span>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="chart-wrap">' + buildHourlySvgChart(trend) + '</div>'
+          + '  <div class="dt-inline-strip">'
+          + '    <strong style="color:var(--ink-primary);">Top Downtime:</strong>';
+
+        if (topDt.length === 0) {
+          html += '<span>Tidak ada catatan downtime</span>';
+        } else {
+          for (var d = 0; d < Math.min(4, topDt.length); d++) {
+            var dt = topDt[d];
+            html += '<span class="dt-pill tabular">' + escapeHtml(dt.kategori) + ': ' + fmtNum(dt.totalMenit) + ' mnt (' + dt.jumlahKejadian + 'x)</span>';
+          }
+        }
+        html += '  </div></div>';
+
+        html += ''
+          + '<div class="card cockpit-card anim-up anim-d3">'
+          + '  <div class="card-head">'
+          + '    <div><div class="card-title">Capaian Per Jam</div><div class="card-subtitle">Status langsung tiap slot jam vs target 8.000 Kg</div></div>'
+          + '  </div>'
+          + buildSlotCardsHtml(trend)
+          + '</div>';
+        html += '</div>';
+
+        // 3. Tabel Pantauan Slot Jam (Tampil di Mode Normal; disembunyikan di Mode TV agar 1 layar penuh tanpa scroll)
+        html += ''
+          + '<div class="card anim-up anim-d4 tv-hide-in-tv">'
+          + '  <div class="card-head">'
+          + '    <div><div class="card-title">Rincian Pantauan Output Per Jam</div><div class="card-subtitle">Tanggal ' + escapeHtml(data.filter.tanggal) + ' · ' + escapeHtml(formatShiftFilterLabel(data.filter.shift)) + '</div></div>'
+          + '  </div>';
+        if (recs.length === 0) {
+          html += '<div class="empty-state">Belum ada data output per jam yang tercatat pada filter ini.</div>';
+        } else {
+          html += buildOphTableHtml(recs, true);
+        }
+        html += '</div>';
+
+        var dashContainer = byId('dashContent');
+        dashContainer.innerHTML = html;
+        animateCountUp(dashContainer);
+        updateTvTicker(data);
+      }
+
+      function buildSlotCardsHtml(series) {
+        if (!series || series.length === 0) {
+          return '<div class="empty-state">Belum ada slot jam untuk ditampilkan.</div>';
+        }
+        var colCls = '';
+        if (series.length <= 2) colCls = ' slots-few';
+        else if (series.length <= 4) colCls = ' slots-1col';
+        else if (series.length > 12) colCls = ' slots-4col';
+        else if (series.length > 8) colCls = ' slots-3col';
+
+        var clockIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>';
+        var html = '<div class="slot-board-grid' + colCls + '">';
+        for (var i = 0; i < series.length; i++) {
+          var item = series[i];
+          var stClass = 'st-kosong';
+          var barPct = 0;
+          var deltaHtml = '';
+          var rightMeta = 'Target ' + fmtNum(FIXED_TARGET_OPH_KG) + ' Kg';
+
+          if (item.terisi) {
+            barPct = Math.min(100, Math.max(0, Number(item.persen) || 0));
+            var slotTarget = item.targetKg > 0 ? item.targetKg : FIXED_TARGET_OPH_KG;
+            var diffKg = Math.round((item.aktualKg - slotTarget) * 100) / 100;
+            var diffSign = diffKg >= 0 ? '+' : '';
+            var diffCls = 'neg';
+            if (item.status === 'Hijau') {
+              stClass = 'st-hijau';
+              diffCls = 'pos';
+            } else if (item.status === 'Kuning') {
+              stClass = 'st-kuning';
+              diffCls = 'warn';
+            } else {
+              stClass = 'st-merah';
+              diffCls = 'neg';
+            }
+            deltaHtml = '<span class="slot-delta-pill ' + diffCls + ' tabular">' + diffSign + fmtNum(diffKg) + ' Kg</span>';
+            rightMeta = item.downtimeMenit > 0
+              ? ('DT ' + fmtNum(item.downtimeMenit) + ' mnt')
+              : ('Target ' + fmtNum(slotTarget) + ' Kg');
+          }
+
+          var delaySec = (Math.min(i, 10) * 0.04).toFixed(2) + 's';
+          html += '<div class="slot-card ' + stClass + ' anim-up" style="animation-delay:' + delaySec + ';">'
+            + '<div class="slot-card-top">'
+            + '  <span class="slot-time-chip tabular">' + clockIcon + '<span>' + escapeHtml(item.slotJam) + '</span></span>'
+            + '  <span class="slot-pct-pill tabular">' + (item.terisi ? (fmtNum(item.persen, 0) + '%') : '-') + '</span>'
+            + '</div>'
+            + '<div class="slot-card-main">'
+            + '  <div class="slot-card-val tabular">' + (item.terisi ? (fmtNum(item.aktualKg) + '<span class="slot-unit">Kg</span>') : '<span style="font-size:13px;font-weight:500;color:var(--ink-muted);">Belum diisi</span>') + '</div>'
+            + deltaHtml
+            + '</div>'
+            + '<div class="slot-bar-track"><div class="slot-bar-fill" style="width:' + barPct + '%;"></div></div>'
+            + '<div class="slot-card-sub">'
+            + '  <span>' + (item.terisi ? renderStatusBadge(item.status) : '<span class="badge badge-netral">Menunggu</span>') + '</span>'
+            + '  <span class="slot-meta-right tabular">' + escapeHtml(rightMeta) + '</span>'
+            + '</div>'
+            + '</div>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function animateCountUp(rootEl) {
+        if (!rootEl) return;
+        var els = rootEl.querySelectorAll('.count-up');
+        if (!els.length) return;
+        var duration = 560;
+        var startTs = null;
+
+        function step(ts) {
+          if (!startTs) startTs = ts;
+          var progress = Math.min(1, (ts - startTs) / duration);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          for (var i = 0; i < els.length; i++) {
+            var target = parseFloat(els[i].getAttribute('data-val')) || 0;
+            var dec = parseInt(els[i].getAttribute('data-dec'), 10) || 0;
+            var cur = target * eased;
+            els[i].textContent = fmtNum(dec === 0 ? Math.round(cur) : cur, dec === 0 ? undefined : dec);
+          }
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        }
+        window.requestAnimationFrame(step);
+      }
+
+      function updateTvTicker(data) {
+        var track = byId('tvTickerTrack');
+        if (!track || !data) return;
+        TV_STATE.lastDashData = data;
+        var k = data.kpi;
+        var recs = data.records || [];
+        var topDt = data.topDowntime || [];
+        var parts = [];
+        if (TV_STATE.pengumuman) {
+          parts.push('PENGUMUMAN: ' + TV_STATE.pengumuman);
+        }
+        parts.push('PRODUKSI KIRANA SAPTA (' + data.filter.tanggal + ')');
+        parts.push('TOTAL OUTPUT: ' + fmtNum(k.totalAktualKg) + ' Kg / Target ' + fmtNum(k.totalTargetKg) + ' Kg (' + fmtNum(k.persenCapaian, 1) + '%)');
+        parts.push('STATUS SLOT: ' + k.countHijau + ' Tercapai · ' + k.countKuning + ' Waspada · ' + k.countMerah + ' Belum Tercapai');
+        parts.push('TOTAL REJECT: ' + fmtNum(k.totalRejectKg) + ' Kg');
+        parts.push('TOTAL DOWNTIME: ' + fmtNum(k.totalDowntimeMenit) + ' Menit');
+        if (recs.length > 0) {
+          var latest = recs[recs.length - 1];
+          parts.push('SLOT TERBARU (' + latest.slotJam + ' · ' + latest.shift + '): ' + fmtNum(latest.aktualKg) + ' Kg (' + fmtNum(latest.persenCapaian, 1) + '%)');
+        }
+        if (topDt.length > 0) {
+          parts.push('DOWNTIME TERBANYAK: ' + topDt[0].kategori + ' (' + fmtNum(topDt[0].totalMenit) + ' menit)');
+        }
+        var segment = '';
+        for (var i = 0; i < parts.length; i++) {
+          var isAnn = (i === 0 && TV_STATE.pengumuman);
+          segment += '<span' + (isAnn ? ' style="color:#FDE047;font-weight:700;"' : '') + '>' + escapeHtml(parts[i]) + '</span><span class="ticker-sep">&#9670;</span>';
+        }
+        track.innerHTML = segment + segment;
+      }
+
+      /* ======================================================================
+       * STANDALONE TV MONITOR MODE + FIREBASE REALTIME STREAM (~0 DETIK)
+       * ====================================================================== */
+      function setTvBadgeMode(text) {
+        var el = byId('tvLiveBadgeText');
+        if (el) el.textContent = text || 'LIVE';
+      }
+
+      function applyRemoteTheme(tema) {
+        TV_STATE.dark = (tema === 'dark');
+        if (TV_STATE.dark) document.body.classList.add('tv-dark');
+        else document.body.classList.remove('tv-dark');
+      }
+
+      function startStandaloneTvMode(tvKey) {
+        TV_STATE.isStandalone = true;
+        TV_STATE.tvKey = tvKey;
+        TV_STATE.active = true;
+
+        byId('loginView').classList.add('hidden');
+        byId('appShell').classList.remove('hidden');
+        document.body.classList.add('tv-mode');
+
+        var pages = document.querySelectorAll('.app-page');
+        for (var i = 0; i < pages.length; i++) pages[i].classList.add('hidden');
+        byId('page-dashboard').classList.remove('hidden');
+
+        // Pada Link Khusus TV, tombol ikon keluar tidak menavigasi ke mode admin (hanya toggle fullscreen)
+        TV_STATE.refreshSec = 30;
+        var elCount = byId('tvRefreshCount');
+        if (elCount) elCount.textContent = String(TV_STATE.refreshSec);
+
+        if (TV_STATE.refreshInterval) clearInterval(TV_STATE.refreshInterval);
+        TV_STATE.refreshInterval = setInterval(function () {
+          if (!TV_STATE.active || !TV_STATE.isStandalone) return;
+          TV_STATE.refreshSec -= 1;
+          if (TV_STATE.refreshSec <= 0) {
+            TV_STATE.refreshSec = 30;
+            fetchStandaloneTvData(true);
+          }
+          var c = byId('tvRefreshCount');
+          if (c) c.textContent = String(TV_STATE.refreshSec);
+        }, 1000);
+
+        fetchStandaloneTvData(false);
+      }
+
+      function fetchStandaloneTvData(silent) {
+        if (!silent) {
+          byId('dashContent').innerHTML = '<div class="loading-inline"><span class="spinner"></span><span>Menghubungkan ke Monitor TV Kirana Sapta...</span></div>';
+        }
+        runServer('getTvDisplayState', [TV_STATE.tvKey], function (res) {
+          if (!res || !res.ok) {
+            byId('dashContent').innerHTML = '<div class="card empty-state">' + escapeHtml(res ? res.message : 'Gagal memuat tampilan TV.') + '</div>';
+            return;
+          }
+          var st = res.tvState || {};
+          TV_STATE.lastRemoteState = st;
+          TV_STATE.pengumuman = st.pengumuman || '';
+          applyRemoteTheme(st.tema);
+
+          if (res.dashboard && res.dashboard.ok) {
+            renderDashboard(res.dashboard);
+          }
+
+          if (res.firebaseUrl && res.firebaseUrl !== TV_STATE.firebaseUrl) {
+            TV_STATE.firebaseUrl = res.firebaseUrl;
+            connectFirebaseStream(res.firebaseUrl);
+          } else if (!res.firebaseUrl) {
+            disconnectFirebaseStream();
+            setTvBadgeMode('LIVE · SYNC 30d');
+          }
+        }, function () {
+          if (!silent) {
+            byId('dashContent').innerHTML = '<div class="card empty-state">Menunggu koneksi internet untuk memuat ulang Monitor TV...</div>';
+          }
+        });
+      }
+
+      function connectFirebaseStream(fbUrl) {
+        disconnectFirebaseStream();
+        if (!fbUrl || typeof EventSource === 'undefined') {
+          setTvBadgeMode('LIVE · SYNC 30d');
+          return;
+        }
+        var streamUrl = fbUrl.replace(/\/+$/, '') + '/kirana_tv_state.json';
+        try {
+          var es = new EventSource(streamUrl);
+          TV_STATE.eventSource = es;
+
+          es.onopen = function () {
+            setTvBadgeMode('LIVE · REALTIME');
+          };
+
+          function handleStreamEvent(ev) {
+            if (!ev || !ev.data) return;
+            try {
+              var packet = JSON.parse(ev.data);
+              if (!packet || !packet.data) return;
+              var remote = packet.data;
+              if (typeof remote !== 'object') return;
+              handleIncomingRemoteState(remote);
+            } catch (e) { }
+          }
+
+          es.addEventListener('put', handleStreamEvent);
+          es.addEventListener('patch', handleStreamEvent);
+
+          es.onerror = function () {
+            setTvBadgeMode('LIVE · RECONNECT');
+          };
+        } catch (ex) {
+          setTvBadgeMode('LIVE · SYNC 30d');
+        }
+      }
+
+      function disconnectFirebaseStream() {
+        if (TV_STATE.eventSource) {
+          try { TV_STATE.eventSource.close(); } catch (e) { }
+          TV_STATE.eventSource = null;
+        }
+      }
+
+      function handleIncomingRemoteState(remote) {
+        var prev = TV_STATE.lastRemoteState;
+        TV_STATE.lastRemoteState = remote;
+
+        // 1. Update Tema instan (< 0.1 detik)
+        if (remote.tema) applyRemoteTheme(remote.tema);
+
+        // 2. Update Pengumuman Running Text instan (< 0.1 detik)
+        var newAnn = String(remote.pengumuman || '').trim();
+        if (newAnn !== TV_STATE.pengumuman) {
+          TV_STATE.pengumuman = newAnn;
+          if (TV_STATE.lastDashData) updateTvTicker(TV_STATE.lastDashData);
+        }
+
+        // 3. Jika Tanggal, Shift, atau dataVersion berubah -> tarik data OPH terbaru seketika!
+        if (!prev) return;
+        var needDataFetch = (
+          prev.tanggalMode !== remote.tanggalMode ||
+          prev.tanggalCustom !== remote.tanggalCustom ||
+          prev.shift !== remote.shift ||
+          String(prev.dataVersion || '') !== String(remote.dataVersion || '')
+        );
+        if (needDataFetch) {
+          TV_STATE.refreshSec = 30;
+          fetchStandaloneTvData(true);
+        }
+      }
+
+      /* ======================================================================
+       * PANEL ADMIN: KONTROL TV JARAK JAUH
+       * ====================================================================== */
+      function loadTvControlPage() {
+        byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-netral">Memuat status...</span>';
+        runServer('getTvControlConfig', [APP.token], function (res) {
+          if (!res || !res.ok) {
+            showToast(res ? res.message : 'Gagal memuat konfigurasi Kontrol TV.', 'error');
+            return;
+          }
+          populateTvControlUi(res);
+        });
+      }
+
+      function populateTvControlUi(cfg) {
+        var st = cfg.tvState || {};
+        byId('tvCtrlTanggalMode').value = st.tanggalMode === 'custom' ? 'custom' : 'today';
+        byId('tvCtrlTanggalCustom').value = st.tanggalCustom || cfg.today || APP.today;
+        byId('tvCtrlShift').value = st.shift || 'auto';
+        byId('tvCtrlTema').value = st.tema === 'dark' ? 'dark' : 'light';
+        byId('tvCtrlPengumuman').value = st.pengumuman || '';
+        byId('tvLastUpdateHint').textContent = 'Terakhir diperbarui: ' + (st.updatedAt || '-') + ' (Versi data #' + (st.dataVersion || 1) + ')';
+
+        toggleCustomDateInput();
+
+        byId('tvShareUrl').value = cfg.tvUrl || 'Deploy sebagai Web App terlebih dahulu untuk melihat URL';
+        byId('tvAccessKeyInput').value = cfg.tvAccessKey || 'KIRANASAPTA';
+        byId('tvFirebaseUrlInput').value = cfg.firebaseUrl || '';
+
+        if (cfg.firebaseUrl) {
+          byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-hijau"><span class="badge-dot"></span>Realtime Firebase Aktif (~0 Detik)</span>';
+        } else {
+          byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-kuning"><span class="badge-dot"></span>Mode Sync 30 Detik (Firebase Belum Diisi)</span>';
+        }
+      }
+
+      function toggleCustomDateInput() {
+        var mode = byId('tvCtrlTanggalMode').value;
+        var inp = byId('tvCtrlTanggalCustom');
+        inp.disabled = (mode !== 'custom');
+      }
+
+      function submitTvControlState(forceRefresh, btnEl) {
+        var payload = {
+          tanggalMode: String(byId('tvCtrlTanggalMode').value || 'today'),
+          tanggalCustom: String(byId('tvCtrlTanggalCustom').value || APP.today),
+          shift: String(byId('tvCtrlShift').value || 'auto'),
+          tema: String(byId('tvCtrlTema').value || 'light'),
+          pengumuman: String(byId('tvCtrlPengumuman').value || '').trim(),
+          forceRefresh: Boolean(forceRefresh)
+        };
+        runServer('saveTvControlState', [APP.token, payload], function (res) {
+          if (!res || !res.ok) {
+            showToast(res ? res.message : 'Gagal mengirim perintah ke TV.', 'error');
+            return;
+          }
+          if (res.tvState) {
+            byId('tvLastUpdateHint').textContent = 'Terakhir diperbarui: ' + res.tvState.updatedAt + ' (Versi data #' + res.tvState.dataVersion + ')';
+          }
+          var toastType = (res.firebaseResult && res.firebaseResult.pushed) ? 'success' : 'warning';
+          showToast(res.message || 'Perintah terkirim.', toastType);
+        }, null, btnEl, forceRefresh ? 'Menyegarkan TV...' : 'Mengirim ke TV...');
+      }
+
+      function startLiveClock() {
+        function pad2(n) { return n < 10 ? '0' + n : String(n); }
+        var hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        var blnList = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        function tick() {
+          var now = new Date();
+          var h = now.getHours();
+          var timeStr = pad2(h) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+          var dateStr = hariList[now.getDay()] + ', ' + pad2(now.getDate()) + ' ' + blnList[now.getMonth()] + ' ' + now.getFullYear() + ' WIB';
+          var activeCode = (h >= 8 && h < 16) ? '1' : (h >= 16 ? '2' : '3');
+          var shiftLabel = activeCode === '1'
+            ? 'Kode 1 - Shift Pagi (08:00-16:00)'
+            : (activeCode === '2' ? 'Kode 2 - Shift Sore (16:00-24:00)' : 'Kode 3 - Shift Malam (24:00-08:00)');
+
+          var elNorm = byId('normalLiveClock');
+          var elTvTime = byId('tvClockTime');
+          var elTvDate = byId('tvClockDate');
+          var elTvShift = byId('tvActiveShift');
+          if (elNorm) elNorm.textContent = timeStr;
+          if (elTvTime) elTvTime.textContent = timeStr;
+          if (elTvDate) elTvDate.textContent = dateStr;
+          if (elTvShift) elTvShift.textContent = shiftLabel;
+
+          // Auto-reset tampilan OPH tepat saat jam pergantian shift (08:00, 16:00, 00:00 WIB)
+          if (TV_STATE.lastShiftCode && TV_STATE.lastShiftCode !== activeCode) {
+            TV_STATE.lastShiftCode = activeCode;
+            if (TV_STATE.isStandalone) {
+              TV_STATE.refreshSec = 30;
+              fetchStandaloneTvData(true);
+            } else if (APP.token && APP.activePage === 'dashboard' && byId('dashShift') && byId('dashShift').value === 'auto') {
+              invalidateOperationalCache();
+              loadDashboard(true);
+            } else if (APP.token && APP.activePage === 'input' && byId('ophIsEdit') && byId('ophIsEdit').value !== '1') {
+              syncInputShiftToNow();
+              fetchRecommendedOphCode();
+            }
+          } else if (!TV_STATE.lastShiftCode) {
+            TV_STATE.lastShiftCode = activeCode;
+          }
+        }
+        tick();
+        if (TV_STATE.clockInterval) clearInterval(TV_STATE.clockInterval);
+        TV_STATE.clockInterval = setInterval(tick, 1000);
+      }
+
+      function enterTvMode() {
+        TV_STATE.active = true;
+        document.body.classList.add('tv-mode');
+        TV_STATE.refreshSec = 60;
+        var elCount = byId('tvRefreshCount');
+        if (elCount) elCount.textContent = String(TV_STATE.refreshSec);
+
+        if (TV_STATE.refreshInterval) clearInterval(TV_STATE.refreshInterval);
+        TV_STATE.refreshInterval = setInterval(function () {
+          if (!TV_STATE.active) return;
+          TV_STATE.refreshSec -= 1;
+          if (TV_STATE.refreshSec <= 0) {
+            TV_STATE.refreshSec = 60;
+            loadDashboard(true);
+          }
+          var c = byId('tvRefreshCount');
+          if (c) c.textContent = String(TV_STATE.refreshSec);
+        }, 1000);
+
+        loadDashboard(true);
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          try { document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+        }
+        showToast('Mode Monitor TV aktif. Klik ikon di pojok kanan atas atau tekan Esc untuk keluar.', 'success');
+      }
+
+      function exitTvMode() {
+        TV_STATE.active = false;
+        document.body.classList.remove('tv-mode');
+        if (TV_STATE.refreshInterval) {
+          clearInterval(TV_STATE.refreshInterval);
+          TV_STATE.refreshInterval = null;
+        }
+        if (document.fullscreenElement && document.exitFullscreen) {
+          try { document.exitFullscreen(); } catch (e) {}
+        }
+      }
+
+      function toggleTvTheme() {
+        TV_STATE.dark = !TV_STATE.dark;
+        if (TV_STATE.dark) {
+          document.body.classList.add('tv-dark');
+        } else {
+          document.body.classList.remove('tv-dark');
+        }
+      }
+
+      function buildHourlySvgChart(series) {
+        if (!series || series.length === 0) {
+          return '<div class="empty-state">Belum ada data untuk grafik.</div>';
+        }
+        var count = series.length;
+        var slotW = Math.max(62, Math.min(92, Math.floor(560 / count)));
+        var padL = 52;
+        var padR = 118;
+        var padT = 34;
+        var padB = 28;
+        var chartH = 190;
+        var plotW = Math.max(460, count * slotW);
+        var stepW = plotW / count;
+        var chartRight = padL + plotW;
+        var svgW = chartRight + padR;
+        var svgH = padT + chartH + padB;
+
+        var targetRefKg = FIXED_TARGET_OPH_KG;
+        var maxVal = targetRefKg;
+        for (var i = 0; i < count; i++) {
+          if (series[i].aktualKg > maxVal) maxVal = series[i].aktualKg;
+          if (series[i].targetKg > maxVal) maxVal = series[i].targetKg;
+        }
+        maxVal = Math.max(10000, Math.ceil((maxVal * 1.18) / 1000) * 1000);
+
+        var yBase = padT + chartH;
+        var yTarget = yBase - ((targetRefKg / maxVal) * chartH);
+
+        var svg = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:' + Math.min(svgW, 560) + 'px; height:auto; display:block;">';
+
+        // 1. Zona Tercapai (>= Target 8.000 Kg) dengan tint hijau lembut
+        svg += '<rect class="svg-zone" x="' + padL + '" y="' + padT + '" width="' + (chartRight - padL) + '" height="' + Math.max(0, yTarget - padT) + '" fill="#ECFDF5" opacity="0.7"></rect>';
+
+        // 2. Horizontal gridlines & Y-Axis labels (5 tingkat)
+        for (var g = 0; g <= 5; g++) {
+          var ratio = g / 5;
+          var y = yBase - (ratio * chartH);
+          var lbl = Math.round(maxVal * ratio);
+          svg += '<line class="svg-grid" x1="' + padL + '" y1="' + y + '" x2="' + chartRight + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"></line>';
+          svg += '<text class="svg-axis" x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + fmtNum(lbl) + '</text>';
+        }
+
+        // 3. Batang per slot jam + kerangka bayangan target (8.000 Kg)
+        var barW = Math.min(44, Math.floor(Math.min(slotW, stepW) * 0.52));
+        var hTargetRef = yBase - yTarget;
+
+        for (var s = 0; s < count; s++) {
+          var item = series[s];
+          var cx = padL + s * stepW + stepW / 2;
+          var bx = cx - barW / 2;
+          var slotTargetKg = item.targetKg > 0 ? item.targetKg : targetRefKg;
+          var hAktual = maxVal > 0 ? (item.aktualKg / maxVal) * chartH : 0;
+          var by = yBase - hAktual;
+
+          // Kerangka target 8.000 Kg di belakang setiap batang agar selisih langsung terlihat
+          svg += '<rect class="svg-ghost" x="' + bx + '" y="' + yTarget + '" width="' + barW + '" height="' + Math.max(2, hTargetRef) + '" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"></rect>';
+
+          if (item.terisi) {
+            var barColor = '#DC2626';
+            var pctTextColor = '#DC2626';
+            var statusLabel = 'Belum Tercapai';
+            if (item.status === 'Hijau') {
+              barColor = '#059669';
+              pctTextColor = '#059669';
+              statusLabel = 'Tercapai';
+            } else if (item.status === 'Kuning') {
+              barColor = '#D97706';
+              pctTextColor = '#D97706';
+              statusLabel = 'Waspada';
+            }
+
+            var selisihKg = Math.round((item.aktualKg - slotTargetKg) * 100) / 100;
+            var selisihStr = (selisihKg >= 0 ? '+' : '') + fmtNum(selisihKg) + ' Kg';
+            var tooltipText = item.slotJam
+              + ' | Status: ' + statusLabel
+              + ' | Aktual: ' + fmtNum(item.aktualKg) + ' Kg'
+              + ' | Target: ' + fmtNum(slotTargetKg) + ' Kg'
+              + ' | Selisih: ' + selisihStr
+              + ' (' + fmtNum(item.persen, 1) + '%)'
+              + ' | Downtime: ' + item.downtimeMenit + ' mnt';
+
+            var labelYKg = Math.max(26, by - 6);
+            var labelYPct = Math.max(13, labelYKg - 12);
+            var delaySec = (s * 0.05).toFixed(2) + 's';
+
+            svg += '<g>';
+            svg += '<title>' + escapeHtml(tooltipText) + '</title>';
+            svg += '<rect class="svg-bar-anim" style="animation-delay:' + delaySec + ';" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + Math.max(3, hAktual) + '" rx="5" fill="' + barColor + '"></rect>';
+            if (item.aktualKg >= slotTargetKg) {
+              svg += '<circle cx="' + cx + '" cy="' + (by + 7) + '" r="3" fill="#FFFFFF" opacity="0.9"></circle>';
+            }
+            svg += '<text x="' + cx + '" y="' + labelYPct + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + pctTextColor + '">' + fmtNum(item.persen, 0) + '%</text>';
+            svg += '<text class="svg-val-kg" x="' + cx + '" y="' + labelYKg + '" text-anchor="middle" font-size="9.5" font-weight="500" fill="#475569">' + fmtNum(item.aktualKg) + '</text>';
+            svg += '</g>';
+          } else {
+            svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase - 6) + '" text-anchor="middle" font-size="9.5" fill="#94A3B8">-</text>';
+          }
+
+          svg += '<text class="svg-axis" x="' + cx + '" y="' + (yBase + 19) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569">' + escapeHtml(item.labelSingkat) + '</text>';
+        }
+
+        // 4. Garis Target OPH Penuh (Melintang Kiri ke Kanan) + Badge Label Tegas di Margin Kanan (Anti-Tumpuk)
+        svg += '<line class="svg-target-line" x1="' + padL + '" y1="' + yTarget + '" x2="' + (chartRight + 6) + '" y2="' + yTarget + '" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 4"></line>';
+        svg += '<circle class="svg-target-dot" cx="' + padL + '" cy="' + yTarget + '" r="3.5" fill="#0F172A"></circle>';
+
+        var pillW = 110;
+        var pillH = 22;
+        var pillX = chartRight + 6;
+        var pillY = yTarget - (pillH / 2);
+        svg += '<rect class="svg-target-pill" x="' + pillX + '" y="' + pillY + '" width="' + pillW + '" height="' + pillH + '" rx="11" fill="#0F172A"></rect>';
+        svg += '<text class="svg-target-pill-txt" x="' + (pillX + pillW / 2) + '" y="' + (pillY + 14.5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">TARGET ' + fmtNum(targetRefKg) + ' Kg</text>';
+
+        svg += '</svg>';
+        return svg;
+      }
+
+      function buildOphTableHtml(records, compactDate) {
+        var isAdmin = APP.user && APP.user.peran === 'Admin';
+        var html = '<div class="table-wrap"><table class="data-table"><thead><tr>'
+          + '<th>Kode & Waktu</th>'
+          + '<th>Produk / Grade</th>'
+          + '<th>Target</th>'
+          + '<th>Aktual</th>'
+          + '<th>Reject</th>'
+          + '<th>Capaian</th>'
+          + '<th>Downtime & Kendala</th>'
+          + '<th>Aksi</th>'
+          + '</tr></thead><tbody>';
+
+        for (var i = 0; i < records.length; i++) {
+          var r = records[i];
+          var dtText = r.downtimeMenit > 0
+            ? '<div class="cell-main tabular">' + fmtNum(r.downtimeMenit) + ' mnt · ' + escapeHtml(r.kategoriDowntime) + '</div>'
+            : '<div class="cell-sub">0 mnt</div>';
+          var noteText = r.keteranganKendala
+            ? '<div class="cell-sub">' + escapeHtml(r.keteranganKendala) + '</div>'
+            : '';
+
+          html += '<tr>'
+            + '<td class="tabular">'
+            + '  <div class="cell-main">' + escapeHtml(r.slotJam) + '</div>'
+            + '  <div class="cell-sub">' + escapeHtml(r.shift + (compactDate ? '' : ' · ' + r.tanggal)) + '</div>'
+            + '  <div class="cell-sub">' + escapeHtml(r.kodeOPH) + '</div>'
+            + '</td>'
+            + '<td>'
+            + '  <div class="cell-main">' + escapeHtml(r.namaProduk) + '</div>'
+            + '  <div class="cell-sub">PIC: ' + escapeHtml(r.diinputOleh) + '</div>'
+            + '</td>'
+            + '<td class="tabular">'
+            + '  <div class="cell-main">' + fmtNum(r.targetKg) + ' Kg</div>'
+            + '</td>'
+            + '<td class="tabular">'
+            + '  <div class="cell-main">' + fmtNum(r.aktualKg) + ' Kg</div>'
+            + '</td>'
+            + '<td class="tabular">'
+            + '  <div class="cell-main">' + fmtNum(r.rejectKg) + ' Kg</div>'
+            + '</td>'
+            + '<td class="tabular">'
+            + '  <div class="cell-main" style="margin-bottom:4px;">' + fmtNum(r.persenCapaian, 1) + '%</div>'
+            + '  <div>' + renderStatusBadge(r.statusCapaian) + '</div>'
+            + '</td>'
+            + '<td>' + dtText + noteText + '</td>'
+            + '<td>'
+            + '  <div class="cell-actions">'
+            + '    <button type="button" class="btn btn-outline btn-sm" data-action="edit-oph" data-id="' + escapeHtml(r.kodeOPH) + '">Edit</button>'
+            + '    <button type="button" class="btn btn-outline btn-sm" style="color:var(--red-text);border-color:var(--red-border);" data-action="delete-oph" data-id="' + escapeHtml(r.kodeOPH) + '">Hapus</button>'
+            + '  </div>'
+            + '</td>'
+            + '</tr>';
+        }
+
+        html += '</tbody></table></div>';
+        return html;
+      }
+
+      /* ======================================================================
+       * HISTORY, PAGINATION & EXPORT (CSV / PRINT PDF)
+       * ====================================================================== */
+      function getHistoryParams() {
+        return {
+          search: String(byId('histSearch').value || '').trim(),
+          dateFrom: String(byId('histDateFrom').value || ''),
+          dateTo: String(byId('histDateTo').value || ''),
+          shift: String(byId('histShift').value || 'Semua'),
+          kodeLine: String(byId('histLine').value || 'Semua'),
+          status: String(byId('histStatus').value || 'Semua'),
+          page: APP.historyPage,
+          limit: APP.historyLimit
+        };
+      }
+
+      function loadHistory(forceRefresh) {
+        var p = getHistoryParams();
+        var cacheKey = JSON.stringify(p);
+
+        if (!forceRefresh && CACHE.history[cacheKey]) {
+          renderHistory(CACHE.history[cacheKey]);
+          return;
+        }
+
+        byId('historyTableContainer').innerHTML = '<div class="loading-inline"><span class="spinner"></span><span>Memuat riwayat produksi...</span></div>';
+
+        runServer('getOphHistory', [APP.token, p], function (res) {
+          if (!res || !res.ok) {
+            byId('historyTableContainer').innerHTML = '<div class="empty-state">' + escapeHtml(res ? res.message : 'Gagal memuat riwayat.') + '</div>';
+            return;
+          }
+          CACHE.history[cacheKey] = res;
+          indexRecords(res.items || []);
+          renderHistory(res);
+        }, function () {
+          byId('historyTableContainer').innerHTML = '<div class="empty-state">Gagal terhubung ke server.</div>';
+        });
+      }
+
+      function renderHistory(res) {
+        var items = res.items || [];
+        var html = '';
+
+        if (items.length === 0) {
+          html = '<div class="empty-state">Tidak ditemukan catatan OPH yang cocok dengan filter pencarian.</div>';
+        } else {
+          html += buildOphTableHtml(items, false);
+          var startNum = (res.page - 1) * res.limit + 1;
+          var endNum = Math.min(res.total, res.page * res.limit);
+          html += ''
+            + '<div class="pagination-bar">'
+            + '  <div class="tabular">Menampilkan <strong>' + startNum + '–' + endNum + '</strong> dari <strong>' + res.total + '</strong> data (Halaman ' + res.page + ' / ' + res.totalPages + ')</div>'
+            + '  <div class="pagination-btns">'
+            + '    <button type="button" class="btn btn-outline btn-sm" data-action="hist-prev" ' + (res.page <= 1 ? 'disabled' : '') + '>Sebelumnya</button>'
+            + '    <button type="button" class="btn btn-outline btn-sm" data-action="hist-next" ' + (res.page >= res.totalPages ? 'disabled' : '') + '>Berikutnya</button>'
+            + '  </div>'
+            + '</div>';
+        }
+
+        byId('historyTableContainer').innerHTML = html;
+      }
+
+      function handleExportCsv(btnEl) {
+        var p = getHistoryParams();
+        runServer('exportOphData', [APP.token, p], function (res) {
+          if (!res || !res.ok) {
+            showToast(res ? res.message : 'Gagal menyiapkan ekspor.', 'error');
+            return;
+          }
+          var items = res.items || [];
+          if (items.length === 0) {
+            showToast('Tidak ada data untuk diekspor pada filter saat ini.', 'warning');
+            return;
+          }
+
+          var headers = [
+            'Kode OPH', 'Tanggal', 'Shift', 'Slot Jam', 'Kode Line', 'Nama Line',
+            'Produk/Grade', 'Target Kg', 'Aktual Kg',
+            'Reject Kg', 'Capaian (%)', 'Status',
+            'Downtime (Menit)', 'Kategori Downtime', 'Keterangan Kendala', 'Diinput Oleh', 'Waktu Input'
+          ];
+
+          function csvCell(v) {
+            var s = String(v === null || v === undefined ? '' : v).replace(/"/g, '""');
+            return '"' + s + '"';
+          }
+
+          var lines = [headers.map(csvCell).join(',')];
+          for (var i = 0; i < items.length; i++) {
+            var r = items[i];
+            lines.push([
+              r.kodeOPH, r.tanggal, r.shift, r.slotJam, r.kodeLine, r.namaLine,
+              r.namaProduk, r.targetKg, r.aktualKg,
+              r.rejectKg, r.persenCapaian, r.statusCapaian,
+              r.downtimeMenit, r.kategoriDowntime, r.keteranganKendala, r.diinputOleh, r.waktuInput
+            ].map(csvCell).join(','));
+          }
+
+          var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'Laporan_OPH_KiranaSapta_' + (p.dateFrom || APP.today) + '.csv';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('File Excel (CSV) berhasil diunduh (' + items.length + ' baris).', 'success');
+        }, null, btnEl, 'Menyiapkan CSV...');
+      }
+
+      function handlePrintPdf(btnEl) {
+        var p = getHistoryParams();
+        runServer('exportOphData', [APP.token, p], function (res) {
+          if (!res || !res.ok) {
+            showToast(res ? res.message : 'Gagal menyiapkan laporan cetak.', 'error');
+            return;
+          }
+          var items = res.items || [];
+          if (items.length === 0) {
+            showToast('Tidak ada data untuk dicetak pada filter saat ini.', 'warning');
+            return;
+          }
+          var sum = res.summary;
+          var periodText = (p.dateFrom || '-') + ' s/d ' + (p.dateTo || '-') + ' | Shift: ' + p.shift + ' | Line: ' + p.kodeLine;
+
+          var html = ''
+            + '<div class="print-head">'
+            + '  <div>'
+            + '    <div class="print-title">LAPORAN OUTPUT PER JAM (OPH) PRODUKSI — PT KIRANA SAPTA</div>'
+            + '    <div class="print-meta">Periode & Filter: ' + escapeHtml(periodText) + '</div>'
+            + '  </div>'
+            + '  <div class="print-meta" style="text-align:right;">Dicetak: ' + escapeHtml(res.generatedAt) + '<br>Oleh: ' + escapeHtml(APP.user ? APP.user.namaLengkap : '-') + '</div>'
+            + '</div>'
+            + '<div class="print-kpi">'
+            + '  <div class="print-kpi-box"><div>Total Output</div><strong>' + fmtNum(sum.totalAktualKg) + ' Kg</strong></div>'
+            + '  <div class="print-kpi-box"><div>Rata-rata Capaian</div><strong>' + fmtNum(sum.persenCapaian, 1) + '% (Target ' + fmtNum(sum.totalTargetKg) + ' Kg)</strong></div>'
+            + '  <div class="print-kpi-box"><div>Total Reject</div><strong>' + fmtNum(sum.totalRejectKg) + ' Kg</strong></div>'
+            + '  <div class="print-kpi-box"><div>Total Downtime</div><strong>' + fmtNum(sum.totalDowntimeMenit) + ' Menit (' + sum.totalBaris + ' Slot)</strong></div>'
+            + '</div>'
+            + '<table class="print-table"><thead><tr>'
+            + '<th>Kode OPH</th><th>Tanggal</th><th>Shift / Jam</th><th>Line</th><th>Produk</th>'
+            + '<th>Target (Kg)</th><th>Aktual (Kg)</th><th>Reject (Kg)</th><th>%</th><th>Status</th><th>Downtime & Kendala</th>'
+            + '</tr></thead><tbody>';
+
+          for (var i = 0; i < items.length; i++) {
+            var r = items[i];
+            html += '<tr>'
+              + '<td>' + escapeHtml(r.kodeOPH) + '</td>'
+              + '<td>' + escapeHtml(r.tanggal) + '</td>'
+              + '<td>' + escapeHtml(r.shift + ' ' + r.slotJam) + '</td>'
+              + '<td>' + escapeHtml(r.namaLine) + '</td>'
+              + '<td>' + escapeHtml(r.namaProduk) + '</td>'
+              + '<td>' + fmtNum(r.targetKg) + '</td>'
+              + '<td>' + fmtNum(r.aktualKg) + '</td>'
+              + '<td>' + fmtNum(r.rejectKg) + '</td>'
+              + '<td>' + fmtNum(r.persenCapaian, 1) + '%</td>'
+              + '<td>' + escapeHtml(r.statusCapaian) + '</td>'
+              + '<td>' + escapeHtml((r.downtimeMenit > 0 ? r.downtimeMenit + 'm ' + r.kategoriDowntime + ': ' : '') + r.keteranganKendala) + '</td>'
+              + '</tr>';
+          }
+          html += '</tbody></table>';
+
+          byId('printArea').innerHTML = html;
+          window.print();
+        }, null, btnEl, 'Menyiapkan Cetak...');
+      }
+
+      /* ======================================================================
+       * MASTER DATA MODULE (ADMIN ONLY)
+       * ====================================================================== */
+      function loadMasterData(forceRefresh) {
+        if (!forceRefresh && CACHE.mastersAll) {
+          renderMasterTab();
+          return;
+        }
+        byId('masterTableContainer').innerHTML = '<div class="loading-inline"><span class="spinner"></span><span>Memuat master data...</span></div>';
+        runServer('getAllMasterData', [APP.token], function (res) {
+          if (!res || !res.ok) {
+            byId('masterTableContainer').innerHTML = '<div class="empty-state">' + escapeHtml(res ? res.message : 'Gagal memuat master data.') + '</div>';
+            return;
+          }
+          CACHE.mastersAll = res;
+          renderMasterTab();
+        });
+      }
+
+      function renderMasterTab() {
+        var tab = APP.activeMasterTab;
+        if (tab !== 'produk' && tab !== 'downtime' && tab !== 'users') {
+          tab = 'produk';
+          APP.activeMasterTab = 'produk';
+        }
+        var addLabels = {
+          produk: 'Tambah Produk',
+          downtime: 'Tambah Kategori',
+          users: 'Tambah Pengguna'
+        };
+        byId('btnAddMasterLabel').textContent = addLabels[tab] || 'Tambah Data';
+        var btns = document.querySelectorAll('#masterSubtabs .subtab-btn');
+        for (var b = 0; b < btns.length; b++) {
+          if (btns[b].getAttribute('data-subtab') === tab) btns[b].classList.add('active');
+          else btns[b].classList.remove('active');
+        }
+
+        var data = CACHE.mastersAll;
+        if (!data) return;
+
+        var html = '<div class="table-wrap"><table class="data-table">';
+        if (tab === 'produk') {
+          html += '<thead><tr><th>Kode</th><th>Nama Produk</th><th>Grade</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+          var prods = data.produk || [];
+          for (var p = 0; p < prods.length; p++) {
+            var pr = prods[p];
+            html += '<tr>'
+              + '<td class="tabular cell-main">' + escapeHtml(pr.kodeProduk) + '</td>'
+              + '<td class="cell-main">' + escapeHtml(pr.namaProduk) + '</td>'
+              + '<td>' + escapeHtml(pr.grade) + '</td>'
+              + '<td><span class="badge ' + (pr.statusAktif === 'Aktif' ? 'badge-hijau' : 'badge-netral') + '">' + escapeHtml(pr.statusAktif) + '</span></td>'
+              + '<td><div class="cell-actions">'
+              + '  <button type="button" class="btn btn-outline btn-sm" data-action="edit-master" data-type="produk" data-id="' + escapeHtml(pr.kodeProduk) + '">Edit</button>'
+              + '  <button type="button" class="btn btn-outline btn-sm" style="color:var(--red-text);border-color:var(--red-border);" data-action="delete-master" data-type="produk" data-id="' + escapeHtml(pr.kodeProduk) + '">Hapus</button>'
+              + '</div></td>'
+              + '</tr>';
+          }
+        } else if (tab === 'downtime') {
+          html += '<thead><tr><th>Kode</th><th>Kategori</th><th>Deskripsi</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+          var dts = data.downtime || [];
+          for (var d = 0; d < dts.length; d++) {
+            var dt = dts[d];
+            var isDefaultDt = String(dt.kategori || '').trim().toLowerCase() === 'tidak ada';
+            html += '<tr>'
+              + '<td class="tabular cell-main">' + escapeHtml(dt.kodeDowntime) + '</td>'
+              + '<td class="cell-main">' + escapeHtml(dt.kategori) + '</td>'
+              + '<td>' + escapeHtml(dt.deskripsi) + '</td>'
+              + '<td><span class="badge ' + (dt.statusAktif === 'Aktif' ? 'badge-hijau' : 'badge-netral') + '">' + escapeHtml(dt.statusAktif) + '</span></td>'
+              + '<td><div class="cell-actions">'
+              + '  <button type="button" class="btn btn-outline btn-sm" data-action="edit-master" data-type="downtime" data-id="' + escapeHtml(dt.kodeDowntime) + '">Edit</button>'
+              + (isDefaultDt ? '' : '  <button type="button" class="btn btn-outline btn-sm" style="color:var(--red-text);border-color:var(--red-border);" data-action="delete-master" data-type="downtime" data-id="' + escapeHtml(dt.kodeDowntime) + '">Hapus</button>')
+              + '</div></td>'
+              + '</tr>';
+          }
+        } else if (tab === 'users') {
+          html += '<thead><tr><th>Kode</th><th>Username</th><th>Nama Lengkap</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+          var us = data.users || [];
+          var currentKodeUser = APP.user ? APP.user.kodeUser : '';
+          for (var u = 0; u < us.length; u++) {
+            var usr = us[u];
+            var isSelfUser = usr.kodeUser === currentKodeUser;
+            html += '<tr>'
+              + '<td class="tabular cell-main">' + escapeHtml(usr.kodeUser) + '</td>'
+              + '<td class="cell-main">' + escapeHtml(usr.username) + '</td>'
+              + '<td>' + escapeHtml(usr.namaLengkap) + '</td>'
+              + '<td><span class="role-pill ' + (usr.peran === 'Admin' ? 'admin' : '') + '">' + escapeHtml(usr.peran) + '</span></td>'
+              + '<td><span class="badge ' + (usr.statusAktif === 'Aktif' ? 'badge-hijau' : 'badge-netral') + '">' + escapeHtml(usr.statusAktif) + '</span></td>'
+              + '<td><div class="cell-actions">'
+              + '  <button type="button" class="btn btn-outline btn-sm" data-action="edit-master" data-type="users" data-id="' + escapeHtml(usr.kodeUser) + '">Edit</button>'
+              + (isSelfUser ? '' : '  <button type="button" class="btn btn-outline btn-sm" style="color:var(--red-text);border-color:var(--red-border);" data-action="delete-master" data-type="users" data-id="' + escapeHtml(usr.kodeUser) + '">Hapus</button>')
+              + '</div></td>'
+              + '</tr>';
+          }
+        }
+        html += '</tbody></table></div>';
+        byId('masterTableContainer').innerHTML = html;
+      }
+
+      function openMasterModal(type, existingItem) {
+        var isEdit = Boolean(existingItem);
+        var titleMap = {
+          produk: (isEdit ? 'Edit Produk / Grade' : 'Tambah Produk / Grade'),
+          downtime: (isEdit ? 'Edit Kategori Downtime' : 'Tambah Kategori Downtime'),
+          users: (isEdit ? 'Edit Pengguna' : 'Tambah Pengguna')
+        };
+
+        var fields = '';
+        if (type === 'produk') {
+          var p = existingItem || { kodeProduk: '', namaProduk: '', grade: 'SIR 20', statusAktif: 'Aktif' };
+          fields = ''
+            + '<div class="form-group"><label class="form-label">Nama Produk *</label><input id="mNamaProduk" class="form-control" required value="' + escapeHtml(p.namaProduk) + '"></div>'
+            + '<div class="form-group"><label class="form-label">Grade</label><input id="mGrade" class="form-control" value="' + escapeHtml(p.grade) + '"></div>'
+            + '<div class="form-group"><label class="form-label">Status</label><select id="mStatus" class="form-control"><option value="Aktif"' + (p.statusAktif === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (p.statusAktif === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>';
+        } else if (type === 'downtime') {
+          var d = existingItem || { kodeDowntime: '', kategori: '', deskripsi: '', statusAktif: 'Aktif' };
+          fields = ''
+            + '<div class="form-group"><label class="form-label">Nama Kategori *</label><input id="mKategori" class="form-control" required value="' + escapeHtml(d.kategori) + '"></div>'
+            + '<div class="form-group"><label class="form-label">Deskripsi</label><textarea id="mDeskripsi" class="form-control">' + escapeHtml(d.deskripsi) + '</textarea></div>'
+            + '<div class="form-group"><label class="form-label">Status</label><select id="mStatus" class="form-control"><option value="Aktif"' + (d.statusAktif === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (d.statusAktif === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>';
+        } else if (type === 'users') {
+          var u = existingItem || { kodeUser: '', username: '', namaLengkap: '', peran: 'Operator', statusAktif: 'Aktif' };
+          fields = ''
+            + '<div class="form-group"><label class="form-label">Username *</label><input id="mUsername" class="form-control" required value="' + escapeHtml(u.username) + '"></div>'
+            + '<div class="form-group"><label class="form-label">Nama Lengkap *</label><input id="mNamaLengkap" class="form-control" required value="' + escapeHtml(u.namaLengkap) + '"></div>'
+            + '<div class="form-grid-2">'
+            + '  <div class="form-group"><label class="form-label">Peran</label><select id="mPeran" class="form-control"><option value="Operator"' + (u.peran === 'Operator' ? ' selected' : '') + '>Operator</option><option value="Admin"' + (u.peran === 'Admin' ? ' selected' : '') + '>Admin</option></select></div>'
+            + '  <div class="form-group"><label class="form-label">Status</label><select id="mStatus" class="form-control"><option value="Aktif"' + (u.statusAktif === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (u.statusAktif === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>'
+            + '</div>'
+            + '<div class="form-group"><label class="form-label">' + (isEdit ? 'Kata Sandi Baru (Kosongkan jika tidak diubah)' : 'Kata Sandi * (min. 5 karakter)') + '</label><input id="mPassword" class="form-control" type="password"' + (isEdit ? '' : ' required') + '></div>';
+        }
+
+        byId('modalRoot').innerHTML = ''
+          + '<div class="modal-backdrop" id="masterModalBackdrop">'
+          + '  <div class="modal-card">'
+          + '    <div class="modal-head">'
+          + '      <div class="modal-title">' + escapeHtml(titleMap[type]) + '</div>'
+          + '      <button type="button" class="icon-btn" id="btnCloseMasterModal" style="height:30px;padding:0 8px;">Tutup</button>'
+          + '    </div>'
+          + '    <form id="masterModalForm" onsubmit="return false;">'
+          + fields
+          + '      <div class="modal-footer">'
+          + '        <button type="button" class="btn btn-outline" id="btnCancelMasterModal">Batal</button>'
+          + '        <button type="submit" class="btn btn-primary" id="btnSaveMasterModal">Simpan</button>'
+          + '      </div>'
+          + '    </form>'
+          + '  </div>'
+          + '</div>';
+
+        byId('btnCloseMasterModal').addEventListener('click', closeModal);
+        byId('btnCancelMasterModal').addEventListener('click', closeModal);
+        byId('masterModalBackdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'masterModalBackdrop') closeModal();
+        });
+
+        byId('masterModalForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = byId('btnSaveMasterModal');
+          var apiName = '';
+          var payload = { isEdit: isEdit };
+
+          if (type === 'produk') {
+            apiName = 'saveMasterProduk';
+            payload.kodeProduk = existingItem ? existingItem.kodeProduk : '';
+            payload.namaProduk = String(byId('mNamaProduk').value || '').trim();
+            payload.grade = String(byId('mGrade').value || '').trim();
+            payload.statusAktif = String(byId('mStatus').value);
+          } else if (type === 'downtime') {
+            apiName = 'saveMasterDowntime';
+            payload.kodeDowntime = existingItem ? existingItem.kodeDowntime : '';
+            payload.kategori = String(byId('mKategori').value || '').trim();
+            payload.deskripsi = String(byId('mDeskripsi').value || '').trim();
+            payload.statusAktif = String(byId('mStatus').value);
+          } else if (type === 'users') {
+            apiName = 'saveMasterPengguna';
+            payload.kodeUser = existingItem ? existingItem.kodeUser : '';
+            payload.username = String(byId('mUsername').value || '').trim();
+            payload.namaLengkap = String(byId('mNamaLengkap').value || '').trim();
+            payload.peran = String(byId('mPeran').value);
+            payload.statusAktif = String(byId('mStatus').value);
+            payload.password = String(byId('mPassword').value || '');
+          }
+
+          runServer(apiName, [APP.token, payload], function (res) {
+            if (!res || !res.ok) {
+              showToast(res ? res.message : 'Gagal menyimpan master data.', 'error');
+              return;
+            }
+            if (res.masters) {
+              APP.masters = res.masters;
+              populateMasterDropdowns();
+            }
+            CACHE.mastersAll = null;
+            closeModal();
+            showToast(res.message || 'Data tersimpan.', 'success');
+            loadMasterData(true);
+          }, null, btn, 'Menyimpan...');
+        });
+      }
+
+      /* ======================================================================
+       * MOBILE DRAWER ("LAINNYA")
+       * ====================================================================== */
+      function openMobileDrawer() {
+        var isAdmin = APP.user && APP.user.peran === 'Admin';
+        byId('drawerRoot').innerHTML = ''
+          + '<div class="drawer-backdrop" id="mobileDrawerBackdrop">'
+          + '  <div class="drawer-sheet">'
+          + '    <div class="drawer-handle"></div>'
+          + '    <div style="padding:0 12px 12px; border-bottom:1px solid var(--border); margin-bottom:8px;">'
+          + '      <div style="font-weight:700; font-size:15px;">' + escapeHtml(APP.user ? APP.user.namaLengkap : '') + '</div>'
+          + '      <div style="font-size:12px; color:var(--ink-muted);">Peran: ' + escapeHtml(APP.user ? APP.user.peran : '') + '</div>'
+          + '    </div>'
+          + (isAdmin ? '<button type="button" class="drawer-item" data-drawer="master">Master Data (Produk, Downtime, User)</button>' : '')
+          + (isAdmin ? '<button type="button" class="drawer-item" data-drawer="tvcontrol">Kontrol TV Jarak Jauh</button>' : '')
+          + '    <button type="button" class="drawer-item" data-drawer="refresh">Refresh Data Terbaru</button>'
+          + '    <button type="button" class="drawer-item danger" data-drawer="logout">Keluar dari Aplikasi</button>'
+          + '  </div>'
+          + '</div>';
+        byId('mobileDrawerBackdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'mobileDrawerBackdrop') closeDrawer();
+        });
+        var items = byId('drawerRoot').querySelectorAll('[data-drawer]');
+        for (var i = 0; i < items.length; i++) {
+          items[i].addEventListener('click', function () {
+            var act = this.getAttribute('data-drawer');
+            closeDrawer();
+            if (act === 'master') navigateTo('master');
+            else if (act === 'tvcontrol') navigateTo('tvcontrol');
+            else if (act === 'refresh') handleGlobalRefresh();
+            else if (act === 'logout') doLogout();
+          });
+        }
+      }
+
+      function handleGlobalRefresh() {
+        clearAllCache();
+        var btn = byId('btnRefreshAll');
+        runServer('getBootstrapData', [APP.token], function (res) {
+          if (res && res.ok) {
+            APP.today = res.today;
+            APP.masters = res.masters;
+            populateMasterDropdowns();
+          }
+          if (APP.activePage === 'dashboard') loadDashboard(true);
+          else if (APP.activePage === 'history') loadHistory(true);
+          else if (APP.activePage === 'master') loadMasterData(true);
+          else if (APP.activePage === 'input' && byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
+          showToast('Data terbaru berhasil disinkronkan.', 'success');
+        }, null, btn, 'Menyegarkan...');
+      }
+
+      /* ======================================================================
+       * EVENT BINDINGS (SAFE DELEGATION, ZERO INLINE STRING HANDLERS)
+       * ====================================================================== */
+      function bindStaticEvents() {
+        // Login password visibility
+        byId('toggleLoginPass').addEventListener('click', function () {
+          var inp = byId('loginPassword');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        // Login form submit
+        byId('loginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var u = String(byId('loginUsername').value || '').trim();
+          var p = String(byId('loginPassword').value || '');
+          var btn = byId('btnLoginSubmit');
+          runServer('loginUser', [u, p], function (res) {
+            if (!res || !res.ok) {
+              showToast(res ? res.message : 'Login gagal.', 'error');
+              return;
+            }
+            APP.token = res.token;
+            saveRememberedUsername(u);
+            saveAuthToken(res.token);
+            byId('loginPassword').value = '';
+            enterApp(res);
+            showToast('Selamat datang, ' + res.user.namaLengkap + '.', 'success');
+          }, null, btn, 'Memverifikasi...');
+        });
+
+        // Navigation buttons (desktop & mobile)
+        var navEls = document.querySelectorAll('[data-nav]');
+        for (var i = 0; i < navEls.length; i++) {
+          navEls[i].addEventListener('click', function () {
+            navigateTo(this.getAttribute('data-nav'));
+          });
+        }
+
+        byId('btnOpenMobileDrawer').addEventListener('click', openMobileDrawer);
+        byId('btnRefreshAll').addEventListener('click', handleGlobalRefresh);
+        byId('btnLogoutDesktop').addEventListener('click', doLogout);
+
+        byId('btnQuickInput').addEventListener('click', function () {
+          resetOphForm();
+          navigateTo('input');
+        });
+
+        // Mode Layar Monitor TV (Digital Board — tombol ikon polos keluar + Esc / klik 2x header)
+        byId('btnEnterTvMode').addEventListener('click', enterTvMode);
+        byId('btnExitTvIcon').addEventListener('click', function () {
+          if (TV_STATE.isStandalone) {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+              try { document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+              try { document.exitFullscreen(); } catch (e) {}
+            }
+          } else {
+            exitTvMode();
+          }
+        });
+        byId('tvHeaderBar').addEventListener('dblclick', function () {
+          if (TV_STATE.active && !TV_STATE.isStandalone) exitTvMode();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (!TV_STATE.active) return;
+          if (e.key === 'Escape' && !TV_STATE.isStandalone) exitTvMode();
+          else if (e.key === 'd' || e.key === 'D') toggleTvTheme();
+        });
+        startLiveClock();
+
+        // Panel Admin: Kontrol TV Jarak Jauh
+        byId('tvCtrlTanggalMode').addEventListener('change', toggleCustomDateInput);
+        byId('tvControlForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          submitTvControlState(false, byId('btnSendTvControl'));
+        });
+        byId('btnForceRefreshTv').addEventListener('click', function () {
+          submitTvControlState(true, this);
+        });
+        byId('btnCopyTvUrl').addEventListener('click', function () {
+          var inp = byId('tvShareUrl');
+          var txt = String(inp.value || '').trim();
+          if (!txt || txt.indexOf('http') !== 0) {
+            showToast('Link TV belum tersedia.', 'warning');
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              showToast('Link Khusus TV berhasil disalin!', 'success');
+            }).catch(function () {
+              inp.select();
+              document.execCommand('copy');
+              showToast('Link Khusus TV berhasil disalin!', 'success');
+            });
+          } else {
+            inp.select();
+            document.execCommand('copy');
+            showToast('Link Khusus TV berhasil disalin!', 'success');
+          }
+        });
+        byId('tvConnForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = byId('btnSaveTvConn');
+          var payload = {
+            tvAccessKey: String(byId('tvAccessKeyInput').value || '').trim(),
+            firebaseUrl: String(byId('tvFirebaseUrlInput').value || '').trim()
+          };
+          runServer('saveTvConnectionConfig', [APP.token, payload], function (res) {
+            if (!res || !res.ok) {
+              showToast(res ? res.message : 'Gagal menyimpan pengaturan koneksi TV.', 'error');
+              return;
+            }
+            byId('tvShareUrl').value = res.tvUrl || '';
+            byId('tvAccessKeyInput').value = res.tvAccessKey || '';
+            byId('tvFirebaseUrlInput').value = res.firebaseUrl || '';
+            if (res.firebaseUrl && res.firebaseResult && res.firebaseResult.pushed) {
+              byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-hijau"><span class="badge-dot"></span>Realtime Firebase Aktif (~0 Detik)</span>';
+              showToast(res.message, 'success');
+            } else if (res.firebaseUrl) {
+              byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-merah"><span class="badge-dot"></span>Tes Firebase Gagal — Cek URL/Rules</span>';
+              showToast(res.message, 'error');
+            } else {
+              byId('tvConnStatusBadge').innerHTML = '<span class="badge badge-kuning"><span class="badge-dot"></span>Mode Sync 30 Detik (Firebase Belum Diisi)</span>';
+              showToast(res.message, 'success');
+            }
+          }, null, btn, 'Menyimpan & Tes...');
+        });
+
+        // Dashboard filter
+        byId('btnApplyDashFilter').addEventListener('click', function () { loadDashboard(false); });
+        byId('dashDate').addEventListener('change', function () { loadDashboard(false); });
+        byId('dashShift').addEventListener('change', function () { loadDashboard(false); });
+
+        // Input OPH dynamic helpers
+        byId('ophTanggal').addEventListener('change', function () {
+          if (byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
+        });
+        byId('ophKodeWaktu').addEventListener('change', function () {
+          populateSlotJamSelect(this.value);
+          if (byId('ophIsEdit').value !== '1') fetchRecommendedOphCode();
+        });
+        byId('ophAktualKg').addEventListener('input', updatePreviewMeter);
+        byId('ophDowntimeMenit').addEventListener('input', updatePreviewMeter);
+
+        byId('btnResetOphForm').addEventListener('click', resetOphForm);
+        byId('btnCancelEditOph').addEventListener('click', function () {
+          resetOphForm();
+          navigateTo('dashboard');
+        });
+        byId('btnDeleteEditOph').addEventListener('click', function () {
+          var kode = String(byId('ophKode').value || '').trim();
+          if (!kode || byId('ophIsEdit').value !== '1') return;
+          showConfirmModal(
+            'Hapus Data OPH',
+            'Apakah Anda yakin ingin menghapus data OPH ' + kode + ' yang salah ketik? Tindakan ini tidak dapat dibatalkan.',
+            'Ya, Hapus',
+            function (confirmBtn) {
+              runServer('deleteOphRecord', [APP.token, kode], function (res) {
+                closeModal();
+                if (!res || !res.ok) {
+                  showToast(res ? res.message : 'Gagal menghapus data OPH.', 'error');
+                  return;
+                }
+                delete APP.recordMap[kode];
+                invalidateOperationalCache();
+                showToast(res.message || 'Data OPH berhasil dihapus.', 'success');
+                resetOphForm();
+                navigateTo('dashboard');
+              }, null, confirmBtn, 'Menghapus...');
+            }
+          );
+        });
+
+        // Submit Form OPH (Extract pure primitives — tanpa Line/Mesin, Regu A/B/C + Kode Waktu 1/2/3)
+        byId('ophForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = byId('btnSaveOph');
+          var payload = {
+            isEdit: byId('ophIsEdit').value === '1',
+            kodeOPH: String(byId('ophKode').value || '').trim(),
+            tanggal: String(byId('ophTanggal').value || '').trim(),
+            reguShift: String(byId('ophReguShift').value || 'Shift A').trim(),
+            kodeWaktuShift: String(byId('ophKodeWaktu').value || '1').trim(),
+            slotJam: String(byId('ophSlotJam').value || '').trim(),
+            kodeProduk: String(byId('ophProduk').value || '').trim(),
+            targetBale: 0,
+            targetKg: FIXED_TARGET_OPH_KG,
+            aktualBale: 0,
+            aktualKg: Number(byId('ophAktualKg').value || 0),
+            rejectBale: 0,
+            rejectKg: Number(byId('ophRejectKg').value || 0),
+            downtimeMenit: Number(byId('ophDowntimeMenit').value || 0),
+            kategoriDowntime: String(byId('ophKategoriDowntime').value || 'Tidak Ada'),
+            keteranganKendala: String(byId('ophKeterangan').value || '').trim()
+          };
+
+          runServer('saveOphRecord', [APP.token, payload], function (res) {
+            if (!res || !res.ok) {
+              showToast(res ? res.message : 'Gagal menyimpan data OPH.', 'error');
+              return;
+            }
+            if (res.record) APP.recordMap[res.record.kodeOPH] = res.record;
+            // Invalidate cache modul terkait agar data 100% mutakhir
+            invalidateOperationalCache();
+            showToast(res.message || 'Data OPH berhasil disimpan.', 'success');
+            byId('dashDate').value = payload.tanggal;
+            resetOphForm();
+            navigateTo('dashboard');
+          }, null, btn, 'Menyimpan...');
+        });
+
+        // History filters & exports
+        byId('btnSearchHistory').addEventListener('click', function () {
+          APP.historyPage = 1;
+          loadHistory(false);
+        });
+        byId('histSearch').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            APP.historyPage = 1;
+            loadHistory(false);
+          }
+        });
+        byId('btnExportCsv').addEventListener('click', function () { handleExportCsv(this); });
+        byId('btnPrintPdf').addEventListener('click', function () { handlePrintPdf(this); });
+
+        // Master subtabs & add button
+        byId('masterSubtabs').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-subtab]');
+          if (!btn) return;
+          APP.activeMasterTab = btn.getAttribute('data-subtab');
+          renderMasterTab();
+        });
+        byId('btnAddMasterItem').addEventListener('click', function () {
+          openMasterModal(APP.activeMasterTab, null);
+        });
+
+        // Delegated action clicks for Dashboard, History, and Master tables
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          var id = btn.getAttribute('data-id');
+
+          if (action === 'edit-oph') {
+            var rec = APP.recordMap[id];
+            if (rec) openEditOphForm(rec);
+          } else if (action === 'delete-oph') {
+            showConfirmModal(
+              'Hapus Data OPH',
+              'Apakah Anda yakin ingin menghapus catatan ' + id + '? Tindakan ini tidak dapat dibatalkan.',
+              'Ya, Hapus',
+              function (confirmBtn) {
+                runServer('deleteOphRecord', [APP.token, id], function (res) {
+                  closeModal();
+                  if (!res || !res.ok) {
+                    showToast(res ? res.message : 'Gagal menghapus data.', 'error');
+                    return;
+                  }
+                  delete APP.recordMap[id];
+                  invalidateOperationalCache();
+                  showToast(res.message || 'Data dihapus.', 'success');
+                  if (APP.activePage === 'dashboard') loadDashboard(true);
+                  else if (APP.activePage === 'history') loadHistory(true);
+                }, null, confirmBtn, 'Menghapus...');
+              }
+            );
+          } else if (action === 'hist-prev') {
+            if (APP.historyPage > 1) {
+              APP.historyPage -= 1;
+              loadHistory(false);
+            }
+          } else if (action === 'hist-next') {
+            APP.historyPage += 1;
+            loadHistory(false);
+          } else if (action === 'edit-master') {
+            var type = btn.getAttribute('data-type');
+            var found = findMasterItem(type, id);
+            if (found) openMasterModal(type, found);
+          } else if (action === 'delete-master') {
+            var delType = btn.getAttribute('data-type');
+            var delFound = findMasterItem(delType, id);
+            var delLabel = id;
+            if (delFound) {
+              delLabel = delFound.namaProduk || delFound.kategori || delFound.username || id;
+            }
+            showConfirmModal(
+              'Hapus Master Data',
+              'Apakah Anda yakin ingin menghapus "' + delLabel + '" (' + id + ')? Tindakan ini tidak dapat dibatalkan.',
+              'Ya, Hapus',
+              function (confirmBtn) {
+                runServer('deleteMasterItem', [APP.token, delType, id], function (res) {
+                  closeModal();
+                  if (!res || !res.ok) {
+                    showToast(res ? res.message : 'Gagal menghapus master data.', 'error');
+                    return;
+                  }
+                  if (res.masters) {
+                    APP.masters = res.masters;
+                    populateMasterDropdowns();
+                  }
+                  CACHE.mastersAll = null;
+                  showToast(res.message || 'Data master berhasil dihapus.', 'success');
+                  loadMasterData(true);
+                }, null, confirmBtn, 'Menghapus...');
+              }
+            );
+          }
+        });
+      }
+
+      function findMasterItem(type, id) {
+        if (!CACHE.mastersAll || !CACHE.mastersAll[type]) return null;
+        var list = CACHE.mastersAll[type];
+        var keyMap = { lines: 'kodeLine', produk: 'kodeProduk', downtime: 'kodeDowntime', users: 'kodeUser' };
+        var k = keyMap[type];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i][k] === id) return list[i];
+        }
+        return null;
+      }
+
+      document.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
 </body>
+
 </html>
